@@ -1,0 +1,3479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Where Robots, Drones &amp; AI Can Cut the Cost of Premium Goods and Services by an Order of Magnitude</title>
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS & EDITORIAL PALETTE
+       Warm paper canvas, crisp ink typography, and colourblind-aware verdict hues.
+       Zero external fonts or libraries — pure system editorial typography.
+       ========================================================================== */
+    :root {
+      --bg-paper: #faf9f6;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f3f1ec;
+      --bg-muted: #ebe8e0;
+      --ink-primary: #18181b;
+      --ink-secondary: #44403c;
+      --ink-muted: #78716c;
+      --border-light: #e5e2dc;
+      --border-strong: #cfc9be;
+
+      /* Semantic verdict colours */
+      --c-open: #0d7a5f;
+      --c-open-bg: #e7f6f1;
+      --c-candidate: #b45309;
+      --c-candidate-bg: #fef3e2;
+      --c-fast: #2563eb;
+      --c-fast-bg: #ebf2ff;
+      --c-feasible: #526277;
+      --c-feasible-bg: #eef1f5;
+      --c-locked: #be123c;
+      --c-locked-bg: #fdecef;
+      --c-solved: #6d28d9;
+      --c-solved-bg: #f3eeff;
+      --c-fails: #8c857b;
+      --c-fails-bg: #f1efeb;
+
+      /* Typography */
+      --font-serif: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, 'Times New Roman', serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
+
+      /* Layout & elevation */
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --shadow-sm: 0 1px 2px rgba(24, 24, 27, 0.04);
+      --shadow-md: 0 6px 20px rgba(24, 24, 27, 0.07);
+      --shadow-lg: 0 18px 44px rgba(24, 24, 27, 0.14);
+      --max-w: 1240px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg-paper);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ==========================================================================
+       STICKY EDITORIAL NAVIGATION
+       ========================================================================== */
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(250, 249, 246, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .top-nav-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand-mark {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--ink-primary);
+      text-decoration: none;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--c-open);
+      display: inline-block;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--ink-secondary);
+      font-size: 0.85rem;
+      font-weight: 500;
+      padding: 0.4rem 0.7rem;
+      border-radius: var(--radius-sm);
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-links a:hover {
+      background: var(--bg-subtle);
+      color: var(--ink-primary);
+    }
+
+    /* ==========================================================================
+       PAGE CONTAINER & SECTIONS
+       ========================================================================== */
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    section {
+      padding: 3rem 0;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+    }
+
+    .section-kicker {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--ink-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.55rem, 2.6vw, 2.15rem);
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      margin: 0 0 0.6rem 0;
+      color: var(--ink-primary);
+    }
+
+    .section-lead {
+      font-size: 1rem;
+      color: var(--ink-secondary);
+      max-width: 72ch;
+      margin: 0 0 1.75rem 0;
+    }
+
+    /* ==========================================================================
+       COVER & EXECUTIVE SUMMARY
+       ========================================================================== */
+    .cover {
+      padding-top: 2.75rem;
+      padding-bottom: 3rem;
+    }
+
+    .cover-rule {
+      height: 3px;
+      width: 64px;
+      background: var(--ink-primary);
+      margin-bottom: 1.25rem;
+      border-radius: 2px;
+    }
+
+    .cover-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem 1.25rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      margin-bottom: 1rem;
+    }
+
+    .cover h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 4.2vw, 3.35rem);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.025em;
+      margin: 0 0 1.25rem 0;
+      max-width: 24ch;
+      color: var(--ink-primary);
+    }
+
+    .cover-deck {
+      font-family: var(--font-serif);
+      font-size: clamp(1.08rem, 1.5vw, 1.28rem);
+      line-height: 1.55;
+      color: var(--ink-secondary);
+      max-width: 68ch;
+      margin: 0 0 1.75rem 0;
+    }
+
+    /* Honest headline finding box */
+    .verdict-callout {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-left: 4px solid var(--ink-primary);
+      border-radius: var(--radius-md);
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 2rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .verdict-callout-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--ink-muted);
+      margin-bottom: 0.4rem;
+    }
+
+    .verdict-callout p {
+      margin: 0;
+      font-size: 0.98rem;
+      line-height: 1.65;
+      color: var(--ink-primary);
+    }
+
+    .verdict-callout strong {
+      font-weight: 700;
+    }
+
+    .hl-open { color: var(--c-open); font-weight: 700; }
+    .hl-cand { color: var(--c-candidate); font-weight: 700; }
+    .hl-fast { color: var(--c-fast); font-weight: 700; }
+
+    /* Stat tiles grid */
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 0.9rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .stat-tile {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 1.1rem 1.15rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .stat-tile.clickable {
+      cursor: pointer;
+    }
+
+    .stat-tile.clickable:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+    }
+
+    .stat-tile-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .stat-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+    }
+
+    .stat-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .stat-value {
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--ink-primary);
+      margin-bottom: 0.35rem;
+    }
+
+    .stat-sub {
+      font-size: 0.8rem;
+      color: var(--ink-secondary);
+      line-height: 1.4;
+    }
+
+    /* Distribution strip */
+    .dist-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 1.1rem 1.25rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .dist-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.7rem;
+    }
+
+    .dist-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-secondary);
+    }
+
+    .dist-hint {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+    }
+
+    .dist-bar {
+      display: flex;
+      height: 14px;
+      width: 100%;
+      border-radius: 999px;
+      overflow: hidden;
+      background: var(--bg-subtle);
+      gap: 2px;
+      margin-bottom: 0.85rem;
+    }
+
+    .dist-seg {
+      height: 100%;
+      cursor: pointer;
+      transition: opacity 0.15s ease, transform 0.15s ease;
+      min-width: 4px;
+    }
+
+    .dist-seg:hover {
+      opacity: 0.82;
+    }
+
+    .dist-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.15rem;
+    }
+
+    .dist-legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.8rem;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      padding: 0.2rem 0.4rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      background: transparent;
+      font-family: inherit;
+    }
+
+    .dist-legend-item:hover {
+      background: var(--bg-subtle);
+      color: var(--ink-primary);
+    }
+
+    .dist-legend-item .swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       PILLS & BADGES
+       ========================================================================== */
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      line-height: 1.3;
+      white-space: nowrap;
+    }
+
+    .pill-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .v-open { color: var(--c-open); background: var(--c-open-bg); }
+    .v-candidate { color: var(--c-candidate); background: var(--c-candidate-bg); }
+    .v-fast { color: var(--c-fast); background: var(--c-fast-bg); }
+    .v-feasible { color: var(--c-feasible); background: var(--c-feasible-bg); }
+    .v-locked { color: var(--c-locked); background: var(--c-locked-bg); }
+    .v-solved { color: var(--c-solved); background: var(--c-solved-bg); }
+    .v-fails { color: var(--c-fails); background: var(--c-fails-bg); }
+
+    .grade-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      border: 1px solid var(--border-light);
+    }
+
+    .grade-A { background: #ecfdf5; color: #065f46; border-color: #a7f3d0; }
+    .grade-B { background: #fffbeb; color: #92400e; border-color: #fde68a; }
+    .grade-C { background: #f5f5f4; color: #57534e; border-color: #e7e5e4; }
+
+    .tag-chip {
+      display: inline-block;
+      font-size: 0.73rem;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      padding: 0.12rem 0.45rem;
+      border-radius: 5px;
+    }
+
+    /* ==========================================================================
+       SHARED FILTER & SEARCH BAR
+       ========================================================================== */
+    .filter-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.15rem;
+      margin-bottom: 1.25rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .filter-row {
+      display: grid;
+      grid-template-columns: 1.5fr 1.15fr 1fr auto auto;
+      gap: 0.75rem;
+      align-items: end;
+    }
+
+    @media (max-width: 960px) {
+      .filter-row {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .filter-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .control-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+    }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-wrap svg {
+      position: absolute;
+      left: 0.7rem;
+      width: 15px;
+      height: 15px;
+      color: var(--ink-muted);
+      pointer-events: none;
+    }
+
+    .search-input,
+    .select-input {
+      width: 100%;
+      height: 38px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface);
+      color: var(--ink-primary);
+      font-family: inherit;
+      font-size: 0.87rem;
+      padding: 0 0.7rem;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .search-input {
+      padding-left: 2.15rem;
+    }
+
+    .search-input:focus,
+    .select-input:focus {
+      outline: none;
+      border-color: var(--ink-primary);
+      box-shadow: 0 0 0 3px rgba(24, 24, 27, 0.08);
+    }
+
+    .grade-seg {
+      display: inline-flex;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      height: 38px;
+    }
+
+    .grade-seg button {
+      border: none;
+      background: var(--bg-surface);
+      color: var(--ink-secondary);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0 0.75rem;
+      cursor: pointer;
+      border-right: 1px solid var(--border-light);
+      transition: background 0.12s ease, color 0.12s ease;
+    }
+
+    .grade-seg button:last-child {
+      border-right: none;
+    }
+
+    .grade-seg button.active {
+      background: var(--ink-primary);
+      color: #ffffff;
+    }
+
+    .grade-seg button:hover:not(.active) {
+      background: var(--bg-subtle);
+    }
+
+    .btn-ghost {
+      height: 38px;
+      padding: 0 0.9rem;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface);
+      color: var(--ink-secondary);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-ghost:hover {
+      background: var(--bg-subtle);
+      color: var(--ink-primary);
+    }
+
+    .filter-status {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem 1rem;
+      margin-top: 0.8rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border-light);
+      font-size: 0.82rem;
+      color: var(--ink-secondary);
+    }
+
+    .filter-mode-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+    }
+
+    .filter-mode-toggle button {
+      border: 1px solid var(--border-light);
+      background: var(--bg-subtle);
+      color: var(--ink-secondary);
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.22rem 0.55rem;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .filter-mode-toggle button.active {
+      background: var(--ink-primary);
+      color: #fff;
+      border-color: var(--ink-primary);
+    }
+
+    /* ==========================================================================
+       INTERACTIVE BUBBLE CHART
+       ========================================================================== */
+    .chart-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+    }
+
+    .chart-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .chart-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .legend-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 0.28rem 0.6rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-light);
+      background: var(--bg-surface);
+      color: var(--ink-secondary);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .legend-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--ink-primary);
+    }
+
+    .legend-btn.active {
+      background: var(--ink-primary);
+      color: #ffffff;
+      border-color: var(--ink-primary);
+    }
+
+    .legend-swatch {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .chart-stage {
+      width: 100%;
+      position: relative;
+      min-height: 440px;
+    }
+
+    .chart-stage svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      user-select: none;
+    }
+
+    .bubble-node {
+      cursor: pointer;
+      transition: opacity 0.2s ease, stroke-width 0.15s ease;
+    }
+
+    .bubble-node:hover,
+    .bubble-node:focus {
+      outline: none;
+    }
+
+    .chart-footnote {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 0.75rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border-light);
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+    }
+
+    .size-legend {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    .size-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    /* Floating tooltip */
+    .chart-tooltip {
+      position: fixed;
+      z-index: 60;
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.12s ease, transform 0.12s ease;
+      background: rgba(24, 24, 27, 0.96);
+      color: #faf9f6;
+      border-radius: var(--radius-md);
+      padding: 0.8rem 0.95rem;
+      width: min(310px, calc(100vw - 24px));
+      box-shadow: var(--shadow-lg);
+      font-size: 0.8rem;
+      line-height: 1.45;
+    }
+
+    .chart-tooltip.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .tt-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.3rem;
+      font-size: 0.72rem;
+      color: #a8a29e;
+      font-weight: 600;
+    }
+
+    .tt-title {
+      font-family: var(--font-serif);
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 0.55rem;
+      line-height: 1.3;
+    }
+
+    .tt-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.35rem 0.65rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .tt-kv span {
+      display: block;
+      font-size: 0.68rem;
+      color: #a8a29e;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .tt-kv strong {
+      font-size: 0.83rem;
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .tt-cta {
+      font-size: 0.72rem;
+      color: #d6d3d1;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      padding-top: 0.4rem;
+    }
+
+    /* ==========================================================================
+       FEATURE CARDS & BEFORE/AFTER PROCESS DIAGRAMS
+       ========================================================================== */
+    .spotlight-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 480px), 1fr));
+      gap: 1.25rem;
+      margin-bottom: 2.75rem;
+    }
+
+    .feature-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 1.35rem 1.4rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .feature-card.accent-open {
+      border-top: 4px solid var(--c-open);
+    }
+
+    .feature-card.accent-candidate {
+      border-top: 4px solid var(--c-candidate);
+    }
+
+    .feature-card.accent-fast-gate4 {
+      border-top: 4px solid var(--c-fast);
+      background: linear-gradient(180deg, #f8fbff 0%, #ffffff 72px);
+    }
+
+    .feature-card.accent-fast {
+      border-top: 3px solid #93c5fd;
+    }
+
+    .fc-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .fc-badges {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .fc-rank {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      background: var(--bg-subtle);
+      padding: 0.18rem 0.45rem;
+      border-radius: 5px;
+    }
+
+    .fc-title {
+      font-family: var(--font-serif);
+      font-size: 1.22rem;
+      font-weight: 700;
+      line-height: 1.25;
+      margin: 0.15rem 0 0.25rem 0;
+      color: var(--ink-primary);
+    }
+
+    .fc-vs {
+      font-size: 0.83rem;
+      color: var(--ink-muted);
+      margin: 0;
+    }
+
+    .fc-metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
+      gap: 0.6rem;
+      background: var(--bg-paper);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 0.75rem 0.85rem;
+    }
+
+    .fc-metric-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+      margin-bottom: 0.15rem;
+    }
+
+    .fc-metric-val {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+      line-height: 1.2;
+    }
+
+    .fc-metric-sub {
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      margin-top: 0.1rem;
+    }
+
+    .fc-cost-note {
+      font-size: 0.84rem;
+      color: var(--ink-secondary);
+      line-height: 1.5;
+      margin: 0;
+    }
+
+    .fc-deploy {
+      font-size: 0.8rem;
+      color: var(--ink-secondary);
+      background: var(--bg-subtle);
+      border-radius: var(--radius-sm);
+      padding: 0.5rem 0.7rem;
+      display: flex;
+      align-items: baseline;
+      gap: 0.45rem;
+    }
+
+    .fc-deploy strong {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+      flex-shrink: 0;
+    }
+
+    /* Before / After Process Diagram */
+    .process-box {
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: var(--bg-surface);
+    }
+
+    .process-lane {
+      padding: 0.75rem 0.85rem;
+    }
+
+    .process-lane.before {
+      background: #f8f7f4;
+      border-bottom: 1px dashed var(--border-strong);
+    }
+
+    .process-lane.after {
+      background: #f4fbf8;
+    }
+
+    .accent-candidate .process-lane.after {
+      background: #fffaf0;
+    }
+
+    .accent-fast-gate4 .process-lane.after,
+    .accent-fast .process-lane.after {
+      background: #f4f8ff;
+    }
+
+    .lane-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.5rem;
+    }
+
+    .process-lane.before .lane-tag { color: var(--ink-muted); }
+    .process-lane.after .lane-tag { color: var(--c-open); }
+    .accent-candidate .process-lane.after .lane-tag { color: var(--c-candidate); }
+    .accent-fast-gate4 .process-lane.after .lane-tag,
+    .accent-fast .process-lane.after .lane-tag { color: var(--c-fast); }
+
+    .step-flow {
+      display: flex;
+      align-items: stretch;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+
+    .step-node {
+      flex: 1 1 110px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: 7px;
+      padding: 0.45rem 0.55rem;
+      font-size: 0.77rem;
+      line-height: 1.35;
+      color: var(--ink-primary);
+      display: flex;
+      gap: 0.4rem;
+      align-items: flex-start;
+    }
+
+    .step-num {
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      font-size: 0.66rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .before .step-num {
+      background: var(--bg-muted);
+      color: var(--ink-secondary);
+    }
+
+    .after .step-num {
+      background: var(--c-open);
+      color: #fff;
+    }
+
+    .accent-candidate .after .step-num {
+      background: var(--c-candidate);
+    }
+
+    .accent-fast-gate4 .after .step-num,
+    .accent-fast .after .step-num {
+      background: var(--c-fast);
+    }
+
+    .step-arrow {
+      display: flex;
+      align-items: center;
+      color: var(--ink-muted);
+      font-size: 0.8rem;
+      padding: 0 0.05rem;
+      flex-shrink: 0;
+    }
+
+    .fc-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: auto;
+      padding-top: 0.35rem;
+    }
+
+    .link-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-primary);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 0.25rem 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-color: var(--border-strong);
+    }
+
+    .link-btn:hover {
+      text-decoration-color: var(--ink-primary);
+    }
+
+    /* Fast-follow sub-header & grid */
+    .ff-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .ff-controls {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .tab-pills {
+      display: inline-flex;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .tab-pills button {
+      border: none;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.35rem 0.65rem;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .tab-pills button.active {
+      background: var(--bg-surface);
+      color: var(--ink-primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .ff-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr));
+      gap: 1.1rem;
+    }
+
+    /* ==========================================================================
+       SORTABLE EXPANDABLE CATALOGUE TABLE
+       ========================================================================== */
+    .table-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .table-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .table-wrap {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    table.catalogue {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 880px;
+      text-align: left;
+    }
+
+    table.catalogue thead th {
+      background: var(--bg-paper);
+      border-bottom: 1px solid var(--border-strong);
+      padding: 0.75rem 0.8rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      cursor: pointer;
+      user-select: none;
+      transition: color 0.15s ease, background 0.15s ease;
+    }
+
+    table.catalogue thead th:hover {
+      color: var(--ink-primary);
+      background: var(--bg-subtle);
+    }
+
+    table.catalogue thead th.no-sort {
+      cursor: default;
+    }
+
+    table.catalogue thead th.no-sort:hover {
+      background: var(--bg-paper);
+      color: var(--ink-muted);
+    }
+
+    table.catalogue thead th.num,
+    table.catalogue tbody td.num {
+      text-align: right;
+    }
+
+    .sort-arrow {
+      display: inline-block;
+      margin-left: 0.25rem;
+      opacity: 0.35;
+      font-size: 0.7rem;
+    }
+
+    th.sorted .sort-arrow {
+      opacity: 1;
+      color: var(--ink-primary);
+    }
+
+    tr.data-row {
+      border-bottom: 1px solid var(--border-light);
+      cursor: pointer;
+      transition: background 0.12s ease;
+    }
+
+    tr.data-row:hover {
+      background: #faf8f4;
+    }
+
+    tr.data-row.expanded {
+      background: #f5f3ee;
+      border-bottom-color: transparent;
+    }
+
+    tr.data-row td {
+      padding: 0.78rem 0.8rem;
+      vertical-align: middle;
+      font-size: 0.86rem;
+    }
+
+    .chevron-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 5px;
+      border: 1px solid var(--border-light);
+      background: var(--bg-surface);
+      color: var(--ink-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.18s ease, background 0.12s ease;
+    }
+
+    tr.data-row.expanded .chevron-btn {
+      transform: rotate(90deg);
+      background: var(--ink-primary);
+      color: #ffffff;
+      border-color: var(--ink-primary);
+    }
+
+    .prod-name {
+      font-weight: 600;
+      color: var(--ink-primary);
+      line-height: 1.35;
+      max-width: 340px;
+    }
+
+    .prod-std {
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      margin-top: 0.15rem;
+      line-height: 1.3;
+    }
+
+    .id-code {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--ink-muted);
+      margin-right: 0.35rem;
+    }
+
+    /* Expanded detail row */
+    tr.detail-row {
+      background: #faf9f6;
+      border-bottom: 1px solid var(--border-strong);
+    }
+
+    tr.detail-row td {
+      padding: 0 1rem 1rem 3.1rem;
+    }
+
+    .detail-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.15rem;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 1rem 1.5rem;
+    }
+
+    @media (max-width: 760px) {
+      .detail-box {
+        grid-template-columns: 1fr;
+      }
+      tr.detail-row td {
+        padding: 0 0.75rem 0.9rem 0.75rem;
+      }
+    }
+
+    .detail-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--ink-muted);
+      margin-bottom: 0.3rem;
+    }
+
+    .detail-text {
+      font-size: 0.85rem;
+      color: var(--ink-primary);
+      line-height: 1.55;
+      margin: 0;
+    }
+
+    .detail-meta-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.65rem;
+    }
+
+    .cost-compare-bar {
+      margin-top: 0.65rem;
+      background: var(--bg-paper);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: 0.6rem 0.75rem;
+    }
+
+    .cc-row {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.78rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .cc-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .cc-name {
+      width: 78px;
+      color: var(--ink-muted);
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .cc-track {
+      flex: 1;
+      height: 8px;
+      background: var(--bg-muted);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .cc-fill-auto {
+      height: 100%;
+      background: var(--c-open);
+      border-radius: 999px;
+    }
+
+    .cc-fill-curr {
+      height: 100%;
+      background: var(--ink-secondary);
+      border-radius: 999px;
+    }
+
+    .cc-val {
+      width: 96px;
+      text-align: right;
+      font-weight: 600;
+      color: var(--ink-primary);
+      flex-shrink: 0;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 3rem 1.5rem;
+      color: var(--ink-muted);
+    }
+
+    /* ==========================================================================
+       METHODS NOTE
+       ========================================================================== */
+    .methods-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+      gap: 1.25rem;
+    }
+
+    .method-block {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 1.2rem 1.3rem;
+    }
+
+    .method-block h3 {
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      margin: 0 0 0.5rem 0;
+      color: var(--ink-primary);
+    }
+
+    .method-block p,
+    .method-block li {
+      font-size: 0.87rem;
+      color: var(--ink-secondary);
+      line-height: 1.6;
+      margin: 0 0 0.5rem 0;
+    }
+
+    .method-block ul {
+      padding-left: 1.15rem;
+      margin: 0.35rem 0 0 0;
+    }
+
+    .formula-box {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      background: var(--bg-paper);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: 0.55rem 0.75rem;
+      color: var(--ink-primary);
+      margin: 0.5rem 0;
+    }
+
+    footer {
+      padding: 2rem 0 3rem;
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    /* ==========================================================================
+       DETAIL MODAL (OPENED FROM CHART BUBBLES, CARDS, OR TABLE)
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(24, 24, 27, 0.52);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      background: var(--bg-surface);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      width: min(720px, 100%);
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 1.5rem 1.65rem;
+      position: relative;
+      animation: modalIn 0.16s ease-out;
+    }
+
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1.1rem;
+      right: 1.1rem;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid var(--border-light);
+      background: var(--bg-paper);
+      color: var(--ink-primary);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      line-height: 1;
+    }
+
+    .modal-close:hover {
+      background: var(--bg-muted);
+    }
+
+    .modal-title {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      line-height: 1.25;
+      margin: 0.5rem 2.2rem 0.35rem 0;
+      color: var(--ink-primary);
+    }
+
+    .modal-section {
+      margin-top: 1.15rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border-light);
+    }
+  </style>
+</head>
+<body>
+  <!-- ========================================================================
+       STICKY NAVIGATION
+       ======================================================================== -->
+  <nav class="top-nav" aria-label="Report sections">
+    <div class="top-nav-inner">
+      <a href="#summary" class="brand-mark">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Automation 10× Assessment</span>
+      </a>
+      <div class="nav-links">
+        <a href="#summary">Summary</a>
+        <a href="#chart">Bubble Chart</a>
+        <a href="#featured">Featured Cases</a>
+        <a href="#catalogue">Full Catalogue</a>
+        <a href="#methods">Methods</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ========================================================================
+       1. COVER & EXECUTIVE SUMMARY WITH STAT TILES
+       ======================================================================== -->
+  <header id="summary" class="cover">
+    <div class="container">
+      <div class="cover-rule" aria-hidden="true"></div>
+      <div class="cover-meta">
+        <span>Research Report</span>
+        <span>·</span>
+        <span id="meta-count">102 Premium Markets Assessed</span>
+        <span>·</span>
+        <span>Currency: USD</span>
+        <span>·</span>
+        <span>Metric Units</span>
+      </div>
+
+      <h1>Where robots, drones and AI can cut the cost of premium goods and services by an order of magnitude</h1>
+
+      <p class="cover-deck">
+        Across agriculture, infrastructure, healthcare, manufacturing and restoration, premium goods and services stay expensive because they demand skilled labour, time, on-site presence or expert selection. We built bottom-up unit cost models across the catalogue to test where physical automation can genuinely deliver an order-of-magnitude cost drop.
+      </p>
+
+      <!-- Honest, non-hype lead finding -->
+      <div class="verdict-callout" role="region" aria-label="Key finding">
+        <div class="verdict-callout-label">Headline Assessment — Honest Reality, Not Hype</div>
+        <p>
+          True 10× open opportunities are extraordinarily rare. Out of <strong id="lead-total">102</strong> assessed markets, there is <span class="hl-open">only one open opportunity</span> — and it is borderline: live-line fibre wrapping (<code class="id-code">f04</code>), at <strong>5.2× cheaper</strong> in the base case (<strong>10.0×</strong> versus underground deployment). There is <span class="hl-cand">one candidate</span> — robotic 24-hour 1:1 home care (<code class="id-code">s11g</code>), modelled at <strong>5.1× cheaper</strong> versus hourly care, with no commercial deployment yet. Beyond those two, <span class="hl-fast">18 systems are already proven elsewhere</span> and could be copied into new markets (only <strong>2</strong> of which meet the gate-4 bar on economics). Most remaining markets are either feasible below 10×, locked until a missing technical or regulatory capability exists, already solved, or structurally un-automatable.
+        </p>
+      </div>
+
+      <!-- Stat Tiles (populated dynamically from CSV) -->
+      <div class="stat-grid" id="stat-grid" aria-label="Summary statistics"></div>
+
+      <!-- Proportional Verdict Distribution Bar -->
+      <div class="dist-card">
+        <div class="dist-header">
+          <span class="dist-title">Assessment Breakdown Across All <span id="dist-total-label">102</span> Markets</span>
+          <span class="dist-hint">Click any verdict to filter the chart and catalogue</span>
+        </div>
+        <div class="dist-bar" id="dist-bar" role="group" aria-label="Verdict distribution bar"></div>
+        <div class="dist-legend" id="dist-legend"></div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ======================================================================
+         2 & 3. FILTERS, SEARCH & INTERACTIVE BUBBLE CHART
+         ====================================================================== -->
+    <section id="chart">
+      <div class="container">
+        <div class="section-kicker">Market Landscape</div>
+        <h2 class="section-title">Premium Markup vs. Addressable Pool</h2>
+        <p class="section-lead">
+          Each bubble is one market from the catalogue. Horizontal position shows the premium-to-standard <strong>price ratio</strong> (log scale); vertical position shows the total <strong>addressable pool</strong> in USD (log scale); bubble area scales with the <strong>prize</strong> (the premium value above standard); and colour shows our <strong>verdict</strong>. Hover to inspect, or click any bubble for its full cost model and deployment record.
+        </p>
+
+        <!-- Synchronized Filter Panel -->
+        <div class="filter-panel" aria-label="Filter and search markets">
+          <div class="filter-row">
+            <div class="control-group">
+              <label class="control-label" for="search-box">Search markets, models, deployments</label>
+              <div class="input-wrap">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                <input type="search" id="search-box" class="search-input" placeholder="e.g. fibre, home care, China, coffee, drone…" />
+              </div>
+            </div>
+
+            <div class="control-group">
+              <label class="control-label" for="filter-verdict">Verdict</label>
+              <select id="filter-verdict" class="select-input">
+                <option value="ALL">All verdicts</option>
+              </select>
+            </div>
+
+            <div class="control-group">
+              <label class="control-label" for="filter-cause">Cost Driver (Cause)</label>
+              <select id="filter-cause" class="select-input">
+                <option value="ALL">All causes</option>
+              </select>
+            </div>
+
+            <div class="control-group">
+              <span class="control-label">Pool Grade</span>
+              <div class="grade-seg" id="filter-grade" role="group" aria-label="Filter by pool grade">
+                <button type="button" data-grade="ALL" class="active">All</button>
+                <button type="button" data-grade="A">A</button>
+                <button type="button" data-grade="B">B</button>
+                <button type="button" data-grade="C">C</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <span class="control-label" aria-hidden="true">&nbsp;</span>
+              <button type="button" id="btn-reset-filters" class="btn-ghost">Reset filters</button>
+            </div>
+          </div>
+
+          <div class="filter-status">
+            <div id="filter-summary" class="tabular"></div>
+            <div class="filter-mode-toggle">
+              <span>Filtered bubbles:</span>
+              <button type="button" id="mode-dim" class="active">Dim</button>
+              <button type="button" id="mode-hide">Hide</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Bubble Chart Card -->
+        <div class="chart-card">
+          <div class="chart-top-bar">
+            <div class="chart-legend" id="chart-legend" aria-label="Toggle verdict filter"></div>
+          </div>
+          <div class="chart-stage" id="chart-stage">
+            <!-- Inline SVG rendered dynamically by JS for crisp responsiveness -->
+          </div>
+          <div class="chart-footnote">
+            <div class="size-legend" id="size-legend" aria-label="Bubble size scale for prize USD"></div>
+            <span>Log–log axes · Highlighted rings mark Open opportunity &amp; Candidate · Click any bubble for details</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         5. FEATURE CARDS WITH BEFORE/AFTER PROCESS DIAGRAMS
+         ====================================================================== -->
+    <section id="featured">
+      <div class="container">
+        <div class="section-kicker">Deep Dive · Actionable Cases</div>
+        <h2 class="section-title">The Open Opportunity, the Candidate, and the 18 Proven Fast-Follows</h2>
+        <p class="section-lead">
+          Each card pairs the CSV’s exact unit economics and deployment footprint with a simplified before-and-after workflow showing how automation replaces manual steps.
+        </p>
+
+        <!-- Open Opportunity (1) + Candidate (1) -->
+        <div class="spotlight-grid" id="spotlight-grid"></div>
+
+        <!-- Fast-Follows (18) -->
+        <div class="ff-header">
+          <div>
+            <div class="section-kicker" style="margin-bottom: 0.25rem;">Already Proven Elsewhere (D2)</div>
+            <h3 style="font-family: var(--font-serif); font-size: 1.5rem; margin: 0 0 0.25rem 0;">18 Fast-Follow Systems</h3>
+            <p style="margin: 0; font-size: 0.9rem; color: var(--ink-secondary); max-width: 64ch;">
+              Commercial systems already operating in at least one market that could be replicated elsewhere. Only <strong>2</strong> meet the gate-4 bar on modelled economics; the remaining <strong>16</strong> are commercial proof points below the bar.
+            </p>
+          </div>
+          <div class="ff-controls">
+            <div class="tab-pills" id="ff-filter-tabs" role="tablist" aria-label="Filter fast-follows">
+              <button type="button" data-ff="ALL" class="active">All 18</button>
+              <button type="button" data-ff="GATE4">Meets gate-4 bar (2)</button>
+              <button type="button" data-ff="BELOW">Below bar (16)</button>
+            </div>
+            <select id="ff-sort" class="select-input" style="width: auto; height: 34px; font-size: 0.8rem;" aria-label="Sort fast-follow cards">
+              <option value="multiple">Sort: Base savings ↓</option>
+              <option value="prize">Sort: Prize USD ↓</option>
+              <option value="rank">Sort: Catalogue rank ↑</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="ff-grid" id="ff-grid"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         4. SORTABLE, EXPANDABLE TABLE OF EVERY ROW
+         ====================================================================== -->
+    <section id="catalogue">
+      <div class="container">
+        <div class="section-kicker">Complete Dataset</div>
+        <h2 class="section-title">Full Catalogue Explorer</h2>
+        <p class="section-lead">
+          Every row from the dataset, synchronized with the filters and search box above. Click any column header to sort, or click any row to expand its full bottom-up <code>cost_model</code> and <code>deployment</code> evidence.
+        </p>
+
+        <div class="table-toolbar">
+          <div class="input-wrap" style="flex: 1 1 260px; max-width: 380px;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="search" id="table-search-mirror" class="search-input" placeholder="Filter table rows…" aria-label="Filter table rows" />
+          </div>
+          <div class="table-actions">
+            <span id="table-count" class="tabular" style="font-size: 0.82rem; color: var(--ink-muted); margin-right: 0.35rem;"></span>
+            <button type="button" id="btn-expand-all" class="btn-ghost">Expand all</button>
+            <button type="button" id="btn-collapse-all" class="btn-ghost">Collapse all</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="catalogue" aria-label="Full premium markets catalogue">
+            <thead>
+              <tr>
+                <th class="no-sort" style="width: 40px;" aria-label="Expand"></th>
+                <th data-sort="rank" class="num sorted">Rank <span class="sort-arrow">▲</span></th>
+                <th data-sort="premium_product">Premium Product / Service <span class="sort-arrow">↕</span></th>
+                <th data-sort="price_ratio" class="num">Price Ratio <span class="sort-arrow">↕</span></th>
+                <th data-sort="pool_usd" class="num">Pool (USD) <span class="sort-arrow">↕</span></th>
+                <th data-sort="pool_grade" style="text-align: center;">Grade <span class="sort-arrow">↕</span></th>
+                <th data-sort="prize_usd" class="num">Prize (USD) <span class="sort-arrow">↕</span></th>
+                <th data-sort="base_mult" class="num">Cost Cut <span class="sort-arrow">↕</span></th>
+                <th data-sort="verdict">Verdict <span class="sort-arrow">↕</span></th>
+              </tr>
+            </thead>
+            <tbody id="catalogue-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         6. METHODS NOTE
+         ====================================================================== -->
+    <section id="methods">
+      <div class="container">
+        <div class="section-kicker">Documentation</div>
+        <h2 class="section-title">Methods Note</h2>
+        <p class="section-lead">
+          How each market in <code>catalogue-slim.csv</code> is sized, cost-modelled and classified. Every figure displayed in this report comes exclusively from the attached CSV.
+        </p>
+
+        <div class="methods-grid">
+          <div class="method-block">
+            <h3>Market Sizing &amp; Prize Formula</h3>
+            <p>
+              Each row compares a <strong>premium product or service</strong> against its <strong>standard equivalent</strong>. <code>price_ratio</code> is the premium price divided by the standard price. <code>pool_usd</code> is the estimated annual spend on the premium segment in USD, graded for sourcing confidence: <strong>A</strong> (strongest primary data), <strong>B</strong> (moderate), or <strong>C</strong> (rougher estimate).
+            </p>
+            <div class="formula-box">prize_usd = pool_usd × (1 − 1 / price_ratio)</div>
+            <p>
+              The <strong>prize</strong> captures the premium surcharge above the standard baseline. The catalogue contains 102 records (ranks 1–103; rank 88 is not present in the slim file), each also scored 1–3 on <code>scalability_1to3</code>.
+            </p>
+          </div>
+
+          <div class="method-block">
+            <h3>Bottom-Up Cost Models &amp; Deployment</h3>
+            <p>
+              Where automation is technically relevant, <code>cost_model</code> compares automated unit cost against current manual unit cost in USD, reporting a <strong>base</strong> cost-reduction multiple alongside <strong>low</strong> and <strong>high</strong> sensitivity bounds.
+            </p>
+            <ul>
+              <li><strong>D0 (none):</strong> No commercial deployment of the automated system.</li>
+              <li><strong>D1 (pilot):</strong> Field trials, early commercial units, or adjacent pilots only. (Stage J re-checks downgraded unverified D2 claims to D1.)</li>
+              <li><strong>D2 (routine use):</strong> Proven commercial deployment in at least one geography.</li>
+            </ul>
+            <p style="margin-top: 0.45rem;">
+              Where optimistic (~10×) cases rely solely on assumed (<code>A:</code>) binding parameters, items are conservatively held at <em>Feasible, below 10×</em> until sourced. Original CSV unit wording is preserved verbatim inside expanded rows.
+            </p>
+          </div>
+
+          <div class="method-block">
+            <h3>Verdict Classifications</h3>
+            <ul>
+              <li><strong style="color: var(--c-open);">Open opportunity:</strong> Economically compelling, not yet in routine global deployment (1 case: <code>f04</code>, borderline at 5.2× base, 10.0× vs underground).</li>
+              <li><strong style="color: var(--c-candidate);">Candidate:</strong> Strong modelled multiple (5.1× base) with high uncertainty and D0 deployment (1 case: <code>s11g</code>).</li>
+              <li><strong style="color: var(--c-fast);">Already proven elsewhere (fast-follow):</strong> D2 commercial system operating in at least one market; replicable elsewhere (18 cases; 2 clear the gate-4 bar).</li>
+              <li><strong style="color: var(--c-feasible);">Feasible, below 10×:</strong> Technically feasible today, but base economics fall short of an order-of-magnitude reduction.</li>
+              <li><strong style="color: var(--c-locked);">Locked:</strong> Blocked by a specific unsolved technical or regulatory capability (cost model shown as “if solved”).</li>
+              <li><strong style="color: var(--c-solved);">Already solved:</strong> Industrial automation already delivers the premium standard broadly.</li>
+              <li><strong style="color: var(--c-fails);">Fails:</strong> Price premium is driven by immutable time, biology, or provenance constraints rather than automatable tasks.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="container">
+    <footer>
+      <span>Source dataset: <code>catalogue-slim.csv</code> (102 markets · all figures verbatim from CSV)</span>
+      <span>Self-contained editorial report · Zero external libraries</span>
+    </footer>
+  </div>
+
+  <!-- ========================================================================
+       FLOATING TOOLTIP & CASE DETAIL MODAL
+       ======================================================================== -->
+  <div id="chart-tooltip" class="chart-tooltip" role="status" aria-live="polite"></div>
+
+  <div id="detail-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog" id="modal-dialog">
+      <button type="button" class="modal-close" id="modal-close" aria-label="Close details">✕</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       EMBEDDED CSV DATASET (VERBATIM FROM catalogue-slim.csv)
+       ======================================================================== -->
+  <script type="text/csv" id="csv-data">id,rank,premium_product,standard_product,price_ratio,cause,pool_usd,pool_grade,prize_usd,scalability_1to3,verdict,cost_model,deployment
+g09c,1,"Specialty coffee (selectively hand-picked ripe cherries, SCA 80+)",Strip-picked commercial coffee,2.2,labour+selection,15800000000.0,A,8618181818,3,"Feasible, below 10x","60-kg bag of green coffee (selective): automated $1,323.53 vs current $50.30 = 0.0x base (low 0.0x, high 0.9x). Deployment D0 (none)",none
+s04a,2,Narrow-vein selective mining (low dilution),Bulk mining with dilution,1.6,skill,20000000000.0,C,7500000000,3,"Feasible, below 10x","tonne of ore delivered (dilution-adjusted): automated $526.32 vs current $83.75 = 0.2x base (low 0.1x, high 0.4x). Deployment D1 (Canada (bulk sample halted Nov 2025))",Canada (bulk sample halted Nov 2025)
+s01a,3,Hand pruning of vines/orchards by skilled pruners,Mechanical pre-pruning/hedging,3.3,skill,7100000000.0,B,4948484848,3,Locked,"LOCK on Selective cut choice at skilled-pruner accuracy: best 78-82% correct vs >=95% (A: skilled-pruner level); error rate 18-22% vs <=5%, a ~4x reduction needed. If solved: vine pruned (spur, cordon): automated $0.82 vs current $0.96 = 1.2x base (low 0.2x, high 8.7x). Deployment D0 (none)",none
+s07b,4,On-wing engine borescope blending,Engine removal for shop visit,31.6,presence+skill,4760000000.0,A,4609367089,3,"Feasible, below 10x","on-wing blend event: automated $168,950.00 vs current $443,000.00 = 2.6x base (low 1.7x, high 3.6x). Deployment D0 (none)",none
+n14,5,IPC-A-610 Class 3 electronic assembly,Class 2 assembly of the same board design,1.25,labour+skill,18600000000.0,C,3720000000,3,Already solved,,
+g06a,6,Grafted vegetable seedlings,Own-root seedlings,3.5,skill+labour,4800000000.0,B,3428571429,3,Already proven elsewhere (fast-follow),"grafted vegetable seedling: automated $0.14 vs current $0.15 = 1.1x base (low 0.7x, high 1.5x); redesign vs the commercial solution 0.9x. Deployment D2 (NL, KR, JP, ES (grafting robots sold)). Proven system, so fast-follow: proof point, economics below the gate-4 bar","NL, KR, JP, ES (grafting robots sold)"
+s07a,7,On-site wind blade leading-edge repair,Blade removal and shop repair,6.7,presence+skill,2800000000.0,A,2382089552,3,Already proven elsewhere (fast-follow),"10 m of severe leading-edge repair (incl. downtime): automated $7,060.00 vs current $18,500.00 = 2.6x base (low 0.7x, high 7.3x); redesign vs the commercial solution 1.6x. Deployment D2 (EU, US, AU, BR (Aerones: 7,920 turbines serviced in 2025; 13 robot sets; ~1,500 leading-edge repairs projected 2025)). Proven system, so fast-follow: proof point, economics below the gate-4 bar","EU, US, AU, BR (Aerones: 7,920 turbines serviced in 2025; 13 robot sets; ~1,500 leading-edge repairs projected 2025)"
+s11g,8,24-hour 1:1 home care,Nursing home,2.3,labour+presence,5000000000.0,C,2826086957,2,Candidate,"day of 24-h 1:1 care at home: automated $165.96 vs current $840.00 = 5.1x base (low 2.8x, high 12.2x). Deployment D0 (none)",none
+s02b,9,Selective arborist pruning (roadside/urban),Flail/boom mechanical trimming,9.4,skill+labour,2100000000.0,A,1876595745,3,Already proven elsewhere (fast-follow),"mile of roadside or utility right-of-way selectively pruned: automated $3,445.23 vs current $22,323.00 = 6.5x base (low 3.3x, high 10.3x). Deployment D2 (China (drone saws in grid corridors)). Proven system, so fast-follow: proof point, economics below the gate-4 bar",China (drone saws in grid corridors)
+g08a,10,Fresh-market tree fruit (hand-picked),Processing-grade fruit,3.5,labour,2610000000.0,A,1864285714,3,"Feasible, below 10x","bin of fresh-market apples: automated $57.37 vs current $37.00 = 0.6x base (low 0.3x, high 2.2x). Deployment D1 (US, IL (Tevel service, CNH private trials))","US, IL (Tevel service, CNH private trials)"
+g64a,11,Goodyear-welted (resoleable) shoes,Cemented shoes,2.25,labour+skill,3200000000.0,C,1777777778,3,Already solved,,
+s02a,12,Selective/precision thinning,Row/mechanical thinning,3.2,skill+labour,2500000000.0,C,1718750000,3,"Feasible, below 10x","m3 thinned (roadside), USD: automated $24.45 vs current $21.25 = 0.9x base (low 0.7x, high 1.3x). Deployment D1 (Sweden (paid pilots))",Sweden (paid pilots)
+g73a,13,Code-certified (radiographed) structural/pressure welds,Non-code welding,1.5,skill,7600000000.0,C,2533333333,2,Already proven elsewhere (fast-follow),"1,422-mm pipeline girth weld to code (radiographed): automated $507.14 vs current $1,514.00 = 3.0x base (low 0.8x, high 8.3x); redesign vs the commercial solution 1.6x. Deployment D2 (China, EACOP; orbital welding worldwide). Proven system, so fast-follow: proof point, economics below the gate-4 bar","China, EACOP; orbital welding worldwide"
+s07f,14,Trenchless pipe rehabilitation,Open-cut replacement,6.5,presence,2910000000.0,A,2462307692,2,Already solved,,
+s15a,15,Selective deconstruction (salvage),Mechanical demolition,1.7,labour,5770000000.0,A,2375882353,2,"Feasible, below 10x","square foot deconstructed for salvage: automated $4.11 vs current $8.76 = 2.1x base (low 1.0x, high 5.7x). Deployment D0 (none)",none
+s11b,16,IVF with top-tier embryology lab,Average lab,2.2,skill,3900000000.0,C,2127272727,2,"Feasible, below 10x","live birth from IVF (top-lab outcome): automated $9,140.03 vs current $23,692.32 = 2.6x base (low 1.3x, high 3.9x). Deployment D1 (US pilot 2027 (IVI RMA))",US pilot 2027 (IVI RMA)
+g90a,17,Hand-figured precision optics (lambda/20),Standard optics (lambda/4),1.38,skill,5000000000.0,C,1376811594,3,Already solved,,
+s01b,18,Hand fruit thinning,Chemical/mechanical thinning,2.8,labour+selection,2000000000.0,C,1285714286,3,"Feasible, below 10x","acre of apples hand-quality thinned (fruitlet selection): automated $2,071.25 vs current $1,500.00 = 0.7x base (low 0.1x, high 6.1x). Deployment D0 (none)",none
+g94a,19,Solid-wood joinery furniture,Flat-pack particleboard furniture,1.25,skill+labour,5500000000.0,C,1100000000,3,Already solved,,
+s16a,20,Leak detection/repair without excavation,Excavate to find,2.0,skill+presence,3000000000.0,C,1500000000,2,Already solved,,
+s07d,21,Live-line (energised) work,Planned outage work,1.3,presence+skill,4100000000.0,A,946153846,3,Already proven elsewhere (fast-follow),"10 kV live-line distribution job (e.g. drop-lead or bypass connection): automated $171.07 vs current $900.75 = 5.3x base (low 1.0x, high 13.2x). Deployment D2 (China (State Grid, CSG: routine live-line robots; ~8,500 embodied robots planned 2026)). Proven system, so fast-follow: proof point, economics below the gate-4 bar","China (State Grid, CSG: routine live-line robots; ~8,500 embodied robots planned 2026)"
+s05c,22,Lime-mortar repointing of historic masonry,Cement repointing,2.0,skill,2790000000.0,C,1395000000,2,"Feasible, below 10x","m2 of lime repointing: automated $61.88 vs current $104.25 = 1.7x base (low 0.2x, high 4.6x). Deployment D0 (none)",none
+g02a,23,Dry-aged beef,Wet-aged beef,2.0,time,2770000000.0,A,1385000000,2,Fails,,
+s07h,24,Subsea cable repair within days,Weeks-long repair,5,presence+time,1710000000.0,A,1368000000,2,Locked,"LOCK on Ship-free cable lift, jointing and re-burial: not demonstrated. If solved: subsea power-cable repair event (incl. outage): automated $12,800,000.00 vs current $86,000,000.00 = 6.7x base (low 2.0x, high 15.4x). Deployment D0 (none)",none
+g08d,25,"Whole nut kernels (cashew W180/240, walnut halves, pecan halves)",Broken kernels/pieces,1.35,skill+labour,3200000000.0,B,829629630,3,Already proven elsewhere (fast-follow),"kg of cashew kernels peeled and graded (whole-kernel yield): automated $0.25 vs current $1.14 = 4.6x base (low 1.2x, high 11.0x). Deployment D2 (Vietnam, India, West Africa (mechanised shelling)). Proven system, so fast-follow: proof point, economics below the gate-4 bar","Vietnam, India, West Africa (mechanised shelling)"
+g71a,26,Ideal/Excellent cut diamonds,Good/Fair cut same weight/colour/clarity,1.22,skill,4500000000.0,C,811475410,3,Already solved,,
+s11c,27,FUE hair transplant by skilled team,Lower-skill clinic,2.0,skill+labour,1600000000.0,C,800000000,3,Already proven elsewhere (fast-follow),"1,000 FUE grafts extracted and implanted (top-surgeon quality): automated $1,772.37 vs current $2,667.00 = 1.5x base (low 1.0x, high 2.0x). Deployment D2 (US and 60+ countries (ARTAS), China (HAIRO)). Proven system, so fast-follow: proof point, economics below the gate-4 bar","US and 60+ countries (ARTAS), China (HAIRO)"
+g02d,28,Air-dried/long-cured ham (24-48 months),Quick-cured ham (<12 months),2.3,time,2000000000.0,C,1130434783,2,Fails,,
+f04,29,"Fibre deployed on live medium-voltage lines by robot (no trench, no make-ready, no outage)","Conventional aerial fibre with pole make-ready, or underground",8.6,presence+labour,710000000.0,C,627441860,3,Open opportunity,"metre of fibre route: automated $5.89 vs current $30.52 = 5.2x base (low 1.3x, high 16.5x); vs underground 10.0x. Deployment D1 (China (pilot only))",China (pilot only)
+n16,30,On-board courier (hand-carry) for critical shipments,Next-flight-out / scheduled air freight,4.5,presence,1210000000.0,A,941111111,2,Locked,"LOCK on Regulatory: cross-border BVLOS cargo approval: technology flies today; approval is the gap. If solved: critical shipment hand-carried (on-board courier), regional: automated $920.00 vs current $3,250.00 = 3.5x base (low 1.1x, high 9.3x). Deployment D0 (none)",none
+s11f,31,First-stick venipuncture by expert phlebotomist,Multiple attempts,4,skill,820000000.0,C,615000000,3,"Feasible, below 10x","successful blood draw (difficult-access patient mix): automated $20.14 vs current $11.10 = 0.6x base (low 0.3x, high 1.0x). Deployment D1 (EU (CE 2024), US (FDA Aug 2026))","EU (CE 2024), US (FDA Aug 2026)"
+s07e,32,Hot tapping/in-service pipeline repair,Shutdown and cut-in,10,presence+skill,1010000000.0,A,909000000,2,Already solved,,
+g07c,33,Fresh-market grade vegetables (hand-harvested),Processing-grade (machine-harvested),10,labour,1000000000.0,C,900000000,2,"Feasible, below 10x","cwt of fresh-market tomatoes hand-quality harvested: automated $17.28 vs current $4.50 = 0.3x base (low 0.0x, high 2.6x). Deployment D0 (none)",none
+s02d,34,Single-tree extraction of high-value stems,Clearcut harvest,6,selection+skill,1000000000.0,C,833333333,2,Locked,"LOCK on Heavy lift for large single stems: 200 kg demonstrated vs ~1,500 kg needed (7.5x). If solved: m3 of high-value stems extracted by single-tree selection: automated $305.51 vs current $82.00 = 0.3x base (low 0.0x, high 1.9x). Deployment D0 (none)",none
+g07a,35,"White (blanched, hand-cut) asparagus",Green asparagus,2.0,labour,1100000000.0,C,550000000,3,"Feasible, below 10x","kg of white asparagus harvested: automated $1.46 vs current $2.36 = 1.6x base (low 0.3x, high 8.3x). Deployment D1 (NL, DE (field tests only)). Stage J re-check: the routine-use (D2) call was not supported by primary evidence, so it was downgraded to D1 and judged open","NL, DE (field tests only)"
+i03,36,Fresh-market Agaricus mushrooms picked at ideal cap size (hand-picked),Processing-grade mushrooms (machine strip-harvested),2.09,labour+skill+time,955978000.0,A,498572258,3,Already proven elsewhere (fast-follow),"kg of fresh-market Agaricus mushrooms harvested: automated $0.46 vs current $0.89 = 1.9x base (low 0.5x, high 5.3x). Deployment D2 (Canada, Ireland, Australia (4AG 53 robots; Ireland 16)). Proven system, so fast-follow: proof point, economics below the gate-4 bar","Canada, Ireland, Australia (4AG 53 robots; Ireland 16)"
+n03,37,SPI A-1 diamond mirror polish adds ~20-60% to mould tooling ,,1.4,skill + time,1600000000.0,C,457142857,3,"Feasible, below 10x","dm2 of mould cavity polished to SPI A-1: automated $42.44 vs current $45.00 = 1.1x base (low 0.2x, high 5.0x). Deployment D0 (none at SPI A-1)",none at SPI A-1
+n11,38,Live-held reef fish (coral trout/grouper),"Same species landed dead, chilled or filleted",2.5,presence,1000000000.0,B,600000000,2,Fails,,
+s05k,39,Hand-carved natural-stone ornament (like-for-like replacement),Cast-stone replica of the same profile,3.5,skill,840000000.0,C,600000000,2,Already proven elsewhere (fast-follow),"Corinthian capital carved in natural limestone: automated $22,900.00 vs current $90,000.00 = 3.9x base (low 1.3x, high 11.4x). Deployment D2 (IT (Carrara: ~30 robot sculptors; ~100 worldwide), US (Monumental Labs)). Proven system, so fast-follow: proof point, economics below the gate-4 bar","IT (Carrara: ~30 robot sculptors; ~100 worldwide), US (Monumental Labs)"
+g03b,40,Live lobster/crab/shellfish at market,Frozen/chilled same species,1.3,presence+labour,2550000000.0,A,588461538,2,Fails,,
+g02c,41,"Slow-grown free-range chicken (81+ days, Label Rouge)",Standard broiler (35-42 days),1.65,time+labour,1450000000.0,B,571212121,2,Fails,,
+n18,42,Mohs micrographic surgery (100% frozen-section margin mapping),Standard surgical excision with sampled margins,1.5,skill+presence,1680000000,B,560000000,2,Locked,"LOCK on Clinical validation of automated margin reading against Mohs surgeons: not done. If solved: Mohs case (basal cell carcinoma): automated $1,463.26 vs current $2,547.00 = 1.7x base (low 1.1x, high 2.7x). Deployment D0 (none)",none
+s16b,43,In-pipe joint sealing of live cast-iron gas mains (no excavation),Excavate and replace / seal each joint from a pit,4.0,presence+skill,700000000.0,C,525000000,2,Already proven elsewhere (fast-follow),"joint of live cast-iron gas main sealed: automated $1,360.48 vs current $22,222.22 = 16.3x base (low 6.1x, high 40.7x); redesign vs the commercial solution 1.1x. Deployment D2 (US, UK (CISBOT: >142 miles, ~66,000 joints; Con Edison, National Grid, SGN)). Proven system, so fast-follow: its economics meet the gate-4 bar","US, UK (CISBOT: >142 miles, ~66,000 joints; Con Edison, National Grid, SGN)"
+g44d,44,Reclaimed old-growth timber (deconstructed),New timber,2.1,labour,1000000000.0,C,523809524,2,"Feasible, below 10x","square foot of building deconstructed for reclaimed old-growth timber: automated $4.11 vs current $8.76 = 2.1x base (low 1.0x, high 5.7x). Deployment D0 (none)",none
+g12c,45,Hand-graded nori sheets (top grade),Lower grade nori,2.2,selection,620000000.0,C,338181818,3,Already solved,,
+s11d,46,Guided precision dental implant placement,Freehand placement,1.1,skill,5000000000.0,C,454545455,2,Already proven elsewhere (fast-follow),"dental implant placed with full guidance: automated $256.25 vs current $242.04 = 0.9x base (low 0.4x, high 2.4x). Deployment D2 (US (Yomi), China). Proven system, so fast-follow: proof point, economics below the gate-4 bar","US (Yomi), China"
+s14a,47,Manual humanitarian demining (full clearance),Mechanical/area cancellation,1.9,skill+presence,571000000.0,A,270473684,3,"Feasible, below 10x","m2 of land cleared to full humanitarian standard: automated $2.23 vs current $1.57 = 0.7x base (low 0.1x, high 5.9x). Deployment D1 (survey drones and flails (adjacent))",survey drones and flails (adjacent)
+g71b,48,Precision-cut coloured gemstones,Native-cut stones,1.7,skill,630000000.0,C,259411765,3,Already solved,,
+s08a,49,Rope-access/close visual inspection without scaffold,Scaffolded inspection,4.3,presence+skill,317000000.0,A,243279070,3,Already solved,,
+s05a,50,Level 5 drywall finish,Level 3/4 finish,1.32,skill+labour,1000000000.0,C,242424242,3,"Feasible, below 10x","1,000 sq ft of Level 5 drywall finish (premium over Level 4): automated $804.25 vs current $875.00 = 1.1x base (low 0.5x, high 2.3x). Deployment D1 (US (early commercial, ~20 robots)). Stage J re-check: the routine-use (D2) call was not supported by primary evidence, so it was downgraded to D1 and judged open","US (early commercial, ~20 robots)"
+s05d,51,Hand-ground terrazzo / precision concrete floor (FF/FL high),Standard slab finish,1.2,skill,2000000000.0,C,333333333,2,Already proven elsewhere (fast-follow),"1,000 sq ft of superflat floor (FF60/FL40 premium over FF25): automated $680.37 vs current $1,875.00 = 2.8x base (low 1.3x, high 5.9x). Deployment D2 (US, EU, AU, CN (laser screeds)). Proven system, so fast-follow: proof point, economics below the gate-4 bar","US, EU, AU, CN (laser screeds)"
+f01,52,Boiler and pressure-vessel inspection without scaffolding or entry (shutdown time avoided),"Scaffolded, man-entry UT inspection during a shutdown",4.0,presence,286000000.0,C,214500000,3,Already proven elsewhere (fast-follow),"vessel inspection (relative, conventional = 100): automated $20.00 vs current $100.00 = 5.0x base (low 3.6x, high 7.1x); redesign vs the commercial solution 1.2x. Deployment D2 (US (Gecko since ~2016; Navy IDIQ ceiling USD 300M)). Proven system, so fast-follow: proof point, economics below the gate-4 bar",US (Gecko since ~2016; Navy IDIQ ceiling USD 300M)
+g15a,53,Early-harvest extra virgin olive oil (milled within hours),Refined/lampante-grade olive oil,1.26,presence+time,1000000000.0,C,206349206,3,Fails,,
+g68a,54,Natural split slate roofing,Fibre-cement/synthetic slate,1.73,skill+labour,730000000.0,A,308034682,2,Already proven elsewhere (fast-follow),"1,000 natural roofing slates split and dressed: automated $267.17 vs current $213.98 = 0.8x base (low 0.1x, high 2.1x). Deployment D2 (UK (Welsh Slate, Penrhyn: one automatic splitting line since 2013, consistent stone only)). Proven system, so fast-follow: proof point, economics below the gate-4 bar","UK (Welsh Slate, Penrhyn: one automatic splitting line since 2013, consistent stone only)"
+g84a,55,Hand-scraped machine-tool slideways,Ground-only slideways,2.5,skill,500000000.0,C,300000000,2,Locked,"LOCK on Robotic scraping to bearing-spot spec: research only. If solved: machine-tool rebuild (Bridgeport-class slideways scraped): automated $2,593.74 vs current $5,460.00 = 2.1x base (low 0.5x, high 7.9x). Deployment D0 (none)",none
+n17,56,Selective manual removal of invasive plants (restoration),Broadcast herbicide treatment,4.8,selection,250000000.0,C,197916667,3,"Feasible, below 10x","hectare of invasive plants removed selectively (one treatment): automated $802.61 vs current $380.70 = 0.5x base (low 0.1x, high 5.0x). Deployment D1 (flat fields only (adjacent))",flat fields only (adjacent)
+g16b,57,Hand-packed ventresca/fillet tuna,Standard chunk tuna,2.3,labour,500000000.0,C,282608696,2,Locked,"LOCK on Soft-loin packing without breakage: not demonstrated. If solved: kg of hand-packed whole tuna loin: automated $0.98 vs current $1.09 = 1.1x base (low 0.1x, high 7.7x). Deployment D0 (none)",none
+g21a,58,"Naturally brewed, long-aged soy sauce (JAS special grade)",Acid-hydrolysed/short-brewed soy,2.3,time,500000000.0,C,282608696,2,Fails,,
+n15,59,In-situ (in-place) crankshaft machining,"Engine strip, crankshaft removal, shop repair or replacement",7.5,presence,320000000.0,A,277333333,2,Already solved,,
+g03i,60,Hand-filleted pin-bone-free fillets,Machine fillets,1.1,labour+skill,3000000000.0,C,272727273,2,Already solved,,
+n12,61,Aged (12-24 month) basmati rice,"New-crop basmati, same variety (1121)",1.12,time,2400000000.0,C,257142857,2,Fails,,
+g04c,62,Monofloral honey verified by pollen analysis,Multifloral blended honey,2.45,presence+selection,420000000.0,C,248571429,2,Fails,,
+g44a,63,Veneer-grade standing logs (selected),Sawlog/pulp-grade logs,2.25,selection+presence,400000000.0,B,222222222,2,"Feasible, below 10x","standing tree assessed for veneer grade: automated $6.54 vs current $1.52 = 0.2x base (low 0.0x, high 1.9x). Deployment D0 (none)",none
+g10a,64,Hybrid rice seed (hand-assisted pollination),Inbred/saved seed,10,labour,159000000.0,B,143100000,3,Already proven elsewhere (fast-follow),"hectare-pass of supplementary pollination in hybrid rice seed fields: automated $5.54 vs current $22.46 = 4.1x base (low 0.9x, high 18.5x); redesign vs the commercial solution 3.2x. Deployment D2 (China (drone pollination service, CNY 8 per mu-pass)). Proven system, so fast-follow: proof point, economics below the gate-4 bar","China (drone pollination service, CNY 8 per mu-pass)"
+g21b,65,Long-fermented fish sauce (high degrees N),Low-N fish sauce,3.2,time,300000000.0,C,206250000,2,Fails,,
+s14c,66,Hand-planted seagrass/coral restoration,n/a,4.1,labour,200000000.0,C,151219512,2,Locked,"LOCK on Robotic seagrass or coral planting: not demonstrated at any scale. If solved: hectare of seagrass replanted (shoots): automated $61,880.91 vs current $66,280.69 = 1.1x base (low 0.2x, high 9.6x). Deployment D0 (none)",none
+g41a,67,First-selection hides (defect-graded),Lower-selection hides,1.11,selection,1000000000.0,C,99099099,3,"Feasible, below 10x","hide graded (first selection): automated $0.05 vs current $0.09 = 1.6x base (low 0.3x, high 10.1x). The optimistic case reaches ~10x only on assumed (A:) values for the binding parameter, so it is held at PART until that parameter is sourced. Deployment D0 (none)",none
+g04a,68,Long-aged hard cheese (24-36+ months),Young cheese of same type (12 months),1.25,time,700000000.0,C,140000000,2,Fails,,
+g06b,69,Field-grown semi-mature specimen trees,Young whips/small nursery trees,31.6,time+labour,284000000.0,A,275012658,1,"Feasible, below 10x","field-grown semi-mature specimen tree supplied: automated $288.31 vs current $384.41 = 1.3x base (low 1.2x, high 1.7x). Deployment D0 (none)",none
+i02,70,"Wildfire hardening of bare distribution conductor by live-line insulation-coating robot (no reconductoring, no pole replacement)","Covered-conductor reconductoring (new insulated wire, heavier poles, outage)",2.0,presence+labour,167700000.0,A,83850000,3,Already proven elsewhere (fast-follow),"circuit mile of distribution line hardened against wildfire ignition (3 conductors, 4.83 km): automated $61,370.85 vs current $649,000.00 = 10.6x base (low 4.3x, high 21.5x). Deployment D2 (China (State Grid, CSG: ~8,000 km coated, 30 provinces)). Proven system, so fast-follow: its economics meet the gate-4 bar","China (State Grid, CSG: ~8,000 km coated, 30 provinces)"
+n13,71,Laboratory-grade (AA) lapped granite surface plate,"Toolroom-grade (B) plate, same maker, size, stone and thickness",1.37,skill,410000000.0,C,110729927,2,Already solved,,
+g09b,72,Hand-fired/pan-rolled tea,Machine-processed tea,2.0,skill,200000000.0,C,100000000,2,"Feasible, below 10x","jin of hand-fired West Lake Longjing: automated $5.37 vs current $14.98 = 2.8x base (low 0.5x, high 21.9x). The optimistic case reaches ~10x only on assumed (A:) values for the binding parameter, so it is held at PART until that parameter is sourced. Deployment D1 (JP, CN (machine firing is the standard grade, not the premium)). Stage J re-check: the routine-use (D2) call was not supported by primary evidence, so it was downgraded to D1 and judged open","JP, CN (machine firing is the standard grade, not the premium)"
+g16a,73,Hand-filleted long-cured anchovies (Cantabrian),Standard canned anchovies,1.45,labour+time,300000000.0,C,93103448,2,Locked,"LOCK on Gentle filleting of cured anchovies at hand yield: not demonstrated; filleting robots work on larger fish. If solved: kg of hand-filleted cured Cantabrian anchovy (00 size): automated $4.53 vs current $6.79 = 1.5x base (low 0.2x, high 13.1x). Deployment D0 (none)",none
+g44e,74,Quarter-sawn timber,Flat-sawn timber,1.22,labour,300000000.0,C,54098361,3,Already solved,,
+g09e,75,"Saffron (hand-picked, hand-separated stigmas, ISO 3632 cat I)",Lower ISO category saffron,1.3,labour,349000000.0,A,80538462,2,"Feasible, below 10x","g of dried saffron (stigmas picked and separated): automated $6.83 vs current $0.60 = 0.1x base (low 0.0x, high 1.9x). Deployment D0 (none)",none
+g12b,76,6-year-old ginseng roots,4-year-old roots,1.17,time,1000000000.0,C,145299145,1,Fails,,
+g09d,77,"Hand-pollinated, slow-cured vanilla (grade A)",Lower-grade/short-cured vanilla,1.6,labour+time,190000000.0,B,71250000,2,"Feasible, below 10x","vanilla flower hand-pollinated: automated $0.04 vs current $0.00 = 0.0x base (low 0.0x, high 0.5x). Deployment D0 (none)",none
+g03f,78,Graded sea-urchin roe (A grade trays),Lower-grade uni,3.2,labour+selection,103000000.0,A,70812500,2,Locked,"LOCK on Gentle pick-and-place of urchin gonads at grade: not demonstrated. If solved: 200-g tray of grade-A sea-urchin roe: automated $1.89 vs current $3.25 = 1.7x base (low 0.2x, high 11.0x). Deployment D0 (none)",none
+s14d,79,Hand-collected native seed for restoration,n/a,14.1,labour+selection,76000000.0,B,70609929,2,"Feasible, below 10x","bushel of cones: automated $187.56 vs current $250.00 = 1.3x base (low 0.3x, high 8.2x). Deployment D0 (none)",none
+g09a,80,Hand-plucked fine tea (bud + 1-2 leaves),Machine-sheared tea,1.06,labour+skill,750000000.0,C,42452830,3,"Feasible, below 10x","kg of green leaf plucked to fine standard (bud + 1-2 leaves): automated $1.36 vs current $0.08 = 0.1x base (low 0.0x, high 0.9x). Deployment D0 (coarse shears only)",coarse shears only
+n01,81,"Rungis wholesale, same species and calibre: line-caught wild",,1.68,selection + handling,150000000.0,C,60714286,2,"Feasible, below 10x","kg of line-caught wild sea bass: automated $6.76 vs current $13.60 = 2.0x base (low 0.3x, high 16.6x). The optimistic case reaches ~10x only on assumed (A:) values for the binding parameter, so it is held at PART until that parameter is sourced. Deployment D0 (none)",none
+g50a,82,6A-grade raw silk,Lower-grade raw silk,1.3,skill+selection,150000000.0,C,34615385,3,Already solved,,
+g44c,83,Binchotan (white) charcoal,Ordinary charcoal,3.5,skill+time,100000000.0,C,71428571,1,Fails,,
+g03a,84,Ikejime / spiked-and-bled premium fish,Same species dying in ice slurry/on deck,1.2,presence+skill,200000000.0,C,33333333,2,"Feasible, below 10x","fish killed and bled by ikejime: automated $0.05 vs current $0.14 = 2.8x base (low 0.3x, high 16.9x). The optimistic case reaches ~10x only on assumed (A:) values for the binding parameter, so it is held at PART until that parameter is sourced. Deployment D0 (none)",none
+g16c,85,Katsuobushi honkarebushi (mould-aged months),Arabushi (smoked only),1.9,time+skill,62000000.0,C,29368421,2,Fails,,
+g13a,86,Hand-tapped graded frankincense/gum arabic (top grade),Lower grades,1.8,skill+selection,100000000.0,C,44444444,1,Locked,"LOCK on Tree-specific tapping by robot: not demonstrated. If solved: kg of hand-tapped top-grade frankincense: automated $29.50 vs current $3.00 = 0.1x base (low 0.0x, high 1.4x). Deployment D0 (none)",none
+f03,87,Unscheduled small-part delivery to offshore turbines by cargo drone (no vessel charter),Charter a crew-transfer vessel or wait for the next one (turbine stays down),7.6,presence+time,14800000.0,B,12852632,3,"Feasible, below 10x","unscheduled critical small-part delivery to an offshore turbine: automated $3,892.46 vs current $19,464.07 = 5.0x base (low 3.0x, high 8.8x). Deployment D1 (UK, Germany (programmes))","UK, Germany (programmes)"
+g71c,89,Thick-nacre cultured pearls (long culture),Thin-nacre pearls,1.6,time+skill,100000000.0,C,37500000,1,Fails,,
+g22d,90,Hand-selected botrytised/late-harvest wine grapes,Normal harvest,15,selection+labour,20000000.0,C,18666667,2,Locked,"LOCK on Berry-level selection inside clusters: not demonstrated. If solved: kg of hand-selected botrytised (aszu) berries: automated $30.13 vs current $2.95 = 0.1x base (low 0.0x, high 1.7x). Deployment D0 (none)",none
+g25a,91,Hand-raked fleur de sel,Industrial sea salt,11.8,labour+presence,20000000.0,C,18305085,2,"Feasible, below 10x","kg of fleur de sel raked: automated $3.12 vs current $4.35 = 1.4x base (low 0.2x, high 8.2x). Deployment D0 (none)",none
+g01b,92,Feather/vent-sexed day-old pullet chicks,Straight-run chicks,1.25,skill,85000000.0,C,17000000,2,Already proven elsewhere (fast-follow),"sexed pullet chick delivered (vs straight run): automated $3.37 vs current $0.16 = 0.0x base (low 0.0x, high 0.1x). Deployment D2 (EU (DE, FR, NL), CH, NO (in-ovo sexing)). Proven system, so fast-follow: proof point, economics below the gate-4 bar","EU (DE, FR, NL), CH, NO (in-ovo sexing)"
+g22c,93,Traditional balsamic vinegar (12/25 yr),Commercial balsamic (IGP),44.7,time,30000000.0,C,29328859,1,Fails,,
+i01,94,Material flown to alpine sites by heavy-lift drone on demand (no helicopter booking or ferry flight),Helicopter sling-load (per flight minute plus mission fee) or wait for the regional programme day,2.4,presence+time,23400000.0,C,13650000,2,Already proven elsewhere (fast-follow),"tonne of material flown to an alpine site (hut, alp, path or line works; ~3 km hops): automated $174.82 vs current $415.65 = 2.4x base (low 0.8x, high 4.1x). Deployment D2 (China (heavy-lift drone freelance haulage; FlyCart 100/200 sold)). Proven system, so fast-follow: proof point, economics below the gate-4 bar",China (heavy-lift drone freelance haulage; FlyCart 100/200 sold)
+g03d,95,Hand-picked lump crab meat,Machine/claw-picked crab meat,1.35,labour,45000000.0,C,11666667,2,Locked,"LOCK on Shell-meat separation at lump-grade intactness: no demonstration; bulk extractors break the lump. If solved: lb of picked crab meat (jumbo-lump share kept intact): automated $6.32 vs current $6.42 = 1.0x base (low 0.1x, high 8.0x). Deployment D0 (none)",none
+g08b,96,"Tree-ripened fruit picked at peak (durian, mango, peach)",Early-picked fruit ripened in transit,1.22,presence+selection,50000000.0,C,9016393,2,"Feasible, below 10x","bin of tree-ripened peaches picked at peak: automated $141.14 vs current $37.00 = 0.3x base (low 0.0x, high 2.4x). Deployment D0 (none)",none
+g48a,97,Handmade conservation-grade washi/xuan paper,Machine-made paper,5.2,skill+labour,20000000.0,C,16153846,1,Locked,"LOCK on Machine papermaking matching conservation-grade washi: not demonstrated. If solved: sheet of conservation-grade handmade paper: automated $0.50 vs current $0.37 = 0.7x base (low 0.1x, high 6.2x). Deployment D0 (none)",none
+g08c,98,"Premium Japanese fruit (thinned, bagged, Brix-graded)",Standard grade fruit,1.15,labour+selection,44000000.0,C,5739130,2,Locked,"LOCK on Per-fruit bag placement: not demonstrated. If solved: fruit thinned and bagged (premium Japanese fruit): automated $0.12 vs current $0.07 = 0.6x base (low 0.1x, high 5.9x). Deployment D0 (none)",none
+g05a,99,Hand-collected eiderdown,Commercial duck/goose down,8.9,labour,6000000.0,C,5325843,1,Fails,,
+n06,100,Maine wild blueberries: fresh-pack hand-raked $2.54/lb vs pr,,5.0,selection + labour,3680000.0,A,2944000,1,Fails,,
+g01a,101,Instrumentally inseminated breeder queen bees,Open-mated queens,2.4,skill,5000000.0,C,2916667,1,Fails,,
+g03c,102,Hand-dived scallops,Dredged scallops,2.2,labour,2600000.0,B,1418182,1,Locked,"LOCK on Selective scallop pick on the seabed by ROV/AUV: no demonstration found at any rate; nearest manipulators handle <200 g samples (mamba). If solved: kg of scallops (in shell) landed by selective pick: automated $8.43 vs current $4.89 = 0.6x base (low 0.1x, high 6.6x). Deployment D0 (none)",none
+g09f,103,Fully ripe hand-selected peppercorns (red/Kampot),Standard black pepper,1.6,selection+labour,1000000.0,C,375000,1,Fails,,</script>
+
+  <!-- ========================================================================
+       INLINE APPLICATION JAVASCRIPT (ZERO EXTERNAL LIBRARIES)
+       ======================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ----------------------------------------------------------------------
+         1. VERDICT METADATA & VISUAL TOKENS
+         ---------------------------------------------------------------------- */
+      const VERDICT_ORDER = [
+        'Open opportunity',
+        'Candidate',
+        'Already proven elsewhere (fast-follow)',
+        'Feasible, below 10x',
+        'Locked',
+        'Already solved',
+        'Fails'
+      ];
+
+      const VERDICT_META = {
+        'Open opportunity': {
+          short: 'Open opportunity',
+          color: '#0d7a5f',
+          bg: '#e7f6f1',
+          cls: 'v-open'
+        },
+        'Candidate': {
+          short: 'Candidate',
+          color: '#b45309',
+          bg: '#fef3e2',
+          cls: 'v-candidate'
+        },
+        'Already proven elsewhere (fast-follow)': {
+          short: 'Proven (fast-follow)',
+          color: '#2563eb',
+          bg: '#ebf2ff',
+          cls: 'v-fast'
+        },
+        'Feasible, below 10x': {
+          short: 'Feasible, <10×',
+          color: '#526277',
+          bg: '#eef1f5',
+          cls: 'v-feasible'
+        },
+        'Locked': {
+          short: 'Locked',
+          color: '#be123c',
+          bg: '#fdecef',
+          cls: 'v-locked'
+        },
+        'Already solved': {
+          short: 'Already solved',
+          color: '#6d28d9',
+          bg: '#f3eeff',
+          cls: 'v-solved'
+        },
+        'Fails': {
+          short: 'Fails',
+          color: '#8c857b',
+          bg: '#f1efeb',
+          cls: 'v-fails'
+        }
+      };
+
+      /* ----------------------------------------------------------------------
+         2. BEFORE / AFTER PROCESS DIAGRAMS FOR ALL 20 FEATURED CASES
+            (1 Open opportunity + 1 Candidate + 18 Fast-follows)
+         ---------------------------------------------------------------------- */
+      const PROCESS_DIAGRAMS = {
+        f04: {
+          note: 'Borderline open opportunity: 5.2× cheaper in the base case against conventional aerial/mixed deployment, reaching 10.0× versus underground trenching. Pilot-stage (D1) in China only.',
+          before: [
+            'Permit trench or pole make-ready',
+            'Schedule outage & traffic control',
+            'Trench earth or re-tension poles',
+            'Pull, splice & restore site'
+          ],
+          after: [
+            'Launch robot onto live MV line',
+            'Robot wraps fibre along span',
+            'No trench, make-ready or outage',
+            'Terminate & splice at poles'
+          ]
+        },
+        s11g: {
+          note: 'Only candidate: modelled at 5.1× cheaper per day than 24-hour 1:1 hourly human care (wide 2.8×–12.2× sensitivity range). Pool grade C and D0 (no commercial deployment yet).',
+          before: [
+            'Coordinate 3 rotating daily shifts',
+            'Continuous on-site carer staffing',
+            'Manual mobility, meals & watch',
+            'High $840/day labour overhead'
+          ],
+          after: [
+            'Home care robot on-site 24/7',
+            'Autonomous monitoring & daily assist',
+            'Remote clinician triage on alert',
+            'Human visits only for complex care'
+          ]
+        },
+        s16b: {
+          before: [
+            'Close lane & excavate each joint pit',
+            'Expose live cast-iron gas main',
+            'Manually seal or replace joint',
+            'Backfill & resurface roadway'
+          ],
+          after: [
+            'Single launch pit per main section',
+            'Insert robot into live gas pipe',
+            'Robot navigates & seals joints internally',
+            'Continuous gas flow, minimal digging'
+          ]
+        },
+        i02: {
+          before: [
+            'De-energise distribution feeder',
+            'Replace poles for heavier load',
+            'Strip bare wire & string covered wire',
+            'Re-energise & test feeder'
+          ],
+          after: [
+            'Mount robot onto live bare conductor',
+            'Robot travels span (3 conductors)',
+            'Applies insulating coating in-situ',
+            'No outage, no pole replacement'
+          ]
+        },
+        s02b: {
+          before: [
+            'Traffic control & bucket truck setup',
+            'Arborist climbs or positions boom',
+            'Selective manual branch cutting',
+            'Chip & clear roadside slash'
+          ],
+          after: [
+            'Deploy saw-equipped aerial drone',
+            'Vision-guided selective limb cut',
+            'Work along live utility corridors',
+            'No bucket truck or climber at height'
+          ]
+        },
+        s07d: {
+          before: [
+            'Insulated bucket crew suits up',
+            'Manual hot-stick / rubber-glove work',
+            'Dual-lineman live 10 kV clearance',
+            'Complete drop-lead or bypass'
+          ],
+          after: [
+            'Position insulated robotic arm at pole',
+            'Automated strip, clamp & live tap',
+            'Operator supervises from ground',
+            'Consistent live 10 kV execution'
+          ]
+        },
+        f01: {
+          before: [
+            'Shut down & cool pressure vessel',
+            'Erect internal scaffolding',
+            'Confined-space manual UT checks',
+            'Strip scaffold & restart plant'
+          ],
+          after: [
+            'Short vessel access window',
+            'Wall-climbing robot scans surface',
+            'High-density UT thickness map',
+            'No scaffold or man-entry delay'
+          ]
+        },
+        g08d: {
+          before: [
+            'Manual shelling of each nut',
+            'Hand-peel testa without breakage',
+            'Visual sorting for intact halves',
+            'High breakage & labour intensity'
+          ],
+          after: [
+            'Size-calibrated mechanised shelling',
+            'Automated peeling preserving kernel',
+            'Optical grading for whole yields',
+            'Consistent W180/240 & half grades'
+          ]
+        },
+        g10a: {
+          before: [
+            'Crews walk rows with ropes/poles',
+            'Manual shaking in brief pollen window',
+            'High peak seasonal labour need',
+            'Uneven cross-pollination passes'
+          ],
+          after: [
+            'Autonomous drone flies low over rows',
+            'Controlled rotor downwash moves pollen',
+            'Rapid hectare-pass coverage',
+            'Timed precisely to peak flowering'
+          ]
+        },
+        s05k: {
+          before: [
+            'Master mason drafts stone templates',
+            'Weeks of manual limestone chiselling',
+            'Intensive hand carving of ornament',
+            'High skill bottleneck & lead time'
+          ],
+          after: [
+            '3D scan original architectural profile',
+            'Multi-axis robot mills natural stone',
+            'Consistent like-for-like geometry',
+            'Brief mason hand-finishing pass'
+          ]
+        },
+        g73a: {
+          before: [
+            'Certified welders run manual passes',
+            'Fatigue & variance around 1,422 mm pipe',
+            'Radiograph inspection of girth weld',
+            'Costly rework on code defects'
+          ],
+          after: [
+            'Clamp orbital carriage around pipe',
+            'Automated multi-pass weld control',
+            'Repeatable penetration & speed',
+            'Radiograph-certified code seam'
+          ]
+        },
+        s05d: {
+          before: [
+            'Set precision screed rails manually',
+            'Crew hand-strikes & bull-floats slab',
+            'Intensive hand grinding for flatness',
+            'Hard to hit FF60/FL40 tolerance'
+          ],
+          after: [
+            'Laser transmitter sets datum plane',
+            'Robotic laser screed traverses pour',
+            'Continuous auto-level blade control',
+            'Uniform superflat slab in one pass'
+          ]
+        },
+        s07a: {
+          before: [
+            'Rope-access crew or crane removal',
+            'Slow manual sanding & epoxy fill',
+            'Narrow weather window on tower',
+            'Extended wind turbine downtime'
+          ],
+          after: [
+            'Winch robotic unit onto blade',
+            'Automated sand, clean, fill & coat',
+            'Faster 10 m leading-edge turnaround',
+            'Shorter turbine outage window'
+          ]
+        },
+        i01: {
+          before: [
+            'Book helicopter & pay ferry flight',
+            'Wait for regional programme day',
+            'Per-minute sling-load mission fee',
+            'Rigid alpine delivery scheduling'
+          ],
+          after: [
+            'Bring heavy-lift drone to trailhead',
+            'Automated ~3 km alpine sling hops',
+            'On-demand shuttles to hut or line',
+            'Zero helicopter ferry overhead'
+          ]
+        },
+        i03: {
+          before: [
+            'Pickers scan multi-tier growing beds',
+            'Hand-twist ripe caps without bruising',
+            'Manual stem trim & grading',
+            'Place individually into punnets'
+          ],
+          after: [
+            'Rail-mounted vision scans mushroom flush',
+            'Suction gripper twists ideal cap size',
+            'Automated stem trim & handling',
+            'Direct gentle pack for fresh market'
+          ]
+        },
+        s11c: {
+          before: [
+            'Surgeon & team extract follicles manually',
+            'Hand punch & recipient site creation',
+            'Clinician fatigue across 1,000+ grafts',
+            'Variable transection rates'
+          ],
+          after: [
+            'Optical 3D mapping of donor scalp',
+            'Robotic arm extracts at exact angle',
+            'Automated recipient site creation',
+            'Clinician oversight & final implant'
+          ]
+        },
+        g06a: {
+          before: [
+            'Nursery staff hand-cut rootstock & scion',
+            'Manual stem alignment under time pressure',
+            'Attach micro-clip to each seedling',
+            'Seasonal skilled-labour bottleneck'
+          ],
+          after: [
+            'Automated feeder loads rootstock & scion',
+            'Precision robotic cut & stem match',
+            'High-speed automated clipping',
+            'Uniform grafted seedling trays'
+          ]
+        },
+        s11d: {
+          before: [
+            'Freehand drill or lab-made plastic guide',
+            'Relies on surgeon manual angulation',
+            'Extra lab lead time for stents',
+            'Higher placement angle variance'
+          ],
+          after: [
+            'Load CBCT digital plan to robot arm',
+            'Haptic arm constrains angle & depth',
+            'Real-time patient-tracking guidance',
+            'No custom physical stent needed'
+          ]
+        },
+        g68a: {
+          before: [
+            'Skilled splitter reads stone grain',
+            'Hand-chisel slate blocks to thickness',
+            'Manual edge dressing per slate',
+            'Heavy skilled quarry labour'
+          ],
+          after: [
+            'Feed consistent-grain slate blocks',
+            'Automated cleavage-plane splitting',
+            'Mechanised trimming & dressing',
+            'Works on uniform stone strata'
+          ]
+        },
+        g01b: {
+          before: [
+            'Incubate all eggs through hatch',
+            'Trained sexers hand-check day-old chicks',
+            'Sort female pullets manually',
+            'Post-hatch male chick culling'
+          ],
+          after: [
+            'Automated in-ovo scan mid-incubation',
+            'Identify sex via optics/biomarker',
+            'Remove male eggs prior to hatch',
+            'Hatch female pullets directly (EU/CH/NO)'
+          ]
+        }
+      };
+
+      /* ----------------------------------------------------------------------
+         3. RFC-4180 CSV PARSER & RECORD ENRICHMENT
+         ---------------------------------------------------------------------- */
+      function parseCSV(text) {
+        const rows = [];
+        let row = [];
+        let field = '';
+        let inQuotes = false;
+
+        for (let i = 0; i < text.length; i++) {
+          const ch = text[i];
+          const next = text[i + 1];
+
+          if (inQuotes) {
+            if (ch === '"' && next === '"') {
+              field += '"';
+              i++;
+            } else if (ch === '"') {
+              inQuotes = false;
+            } else {
+              field += ch;
+            }
+          } else {
+            if (ch === '"') {
+              inQuotes = true;
+            } else if (ch === ',') {
+              row.push(field);
+              field = '';
+            } else if (ch === '\r' && next === '\n') {
+              row.push(field);
+              rows.push(row);
+              row = [];
+              field = '';
+              i++;
+            } else if (ch === '\n' || ch === '\r') {
+              row.push(field);
+              rows.push(row);
+              row = [];
+              field = '';
+            } else {
+              field += ch;
+            }
+          }
+        }
+        if (field.length > 0 || row.length > 0) {
+          row.push(field);
+          rows.push(row);
+        }
+
+        const headers = rows[0].map((h) => h.trim());
+        const records = [];
+
+        for (let r = 1; r < rows.length; r++) {
+          if (rows[r].length < headers.length) continue;
+          const obj = {};
+          headers.forEach((h, idx) => {
+            obj[h] = (rows[r][idx] || '').trim();
+          });
+          records.push(enrichRecord(obj));
+        }
+        return records;
+      }
+
+      /**
+       * Parses numeric columns and extracts structured fields from cost_model
+       * without ever inventing numbers not present in the CSV.
+       */
+      function enrichRecord(raw) {
+        const rank = parseInt(raw.rank, 10);
+        const price_ratio = parseFloat(raw.price_ratio);
+        const pool_usd = parseFloat(raw.pool_usd);
+        const prize_usd = parseFloat(raw.prize_usd);
+        const scalability = parseInt(raw.scalability_1to3, 10);
+
+        // Normalize atomic cause tokens (handles spaces around '+')
+        const causeTokens = raw.cause
+          .split('+')
+          .map((s) => s.trim().toLowerCase())
+          .filter(Boolean);
+
+        // Parse cost_model details if present
+        const cm = raw.cost_model || '';
+        const baseMatch = cm.match(/=\s*([0-9.]+)x\s*base/i);
+        const rangeMatch = cm.match(/\(low\s*([0-9.]+)x,\s*high\s*([0-9.]+)x\)/i);
+        const costMatch = cm.match(/automated\s*\$([0-9,.]+)\s*vs\s*current\s*\$([0-9,.]+)/i);
+        const depStageMatch = cm.match(/Deployment\s*(D[012])/i);
+        const lockMatch = cm.match(/^LOCK on ([^:]+):/i);
+        const meetsGate4 = /economics meet the gate-4 bar/i.test(cm);
+
+        const base_mult = baseMatch ? parseFloat(baseMatch[1]) : null;
+        const low_mult = rangeMatch ? parseFloat(rangeMatch[1]) : null;
+        const high_mult = rangeMatch ? parseFloat(rangeMatch[2]) : null;
+        const auto_cost_str = costMatch ? '$' + costMatch[1] : null;
+        const curr_cost_str = costMatch ? '$' + costMatch[2] : null;
+        const auto_cost_num = costMatch ? parseFloat(costMatch[1].replace(/,/g, '')) : null;
+        const curr_cost_num = costMatch ? parseFloat(costMatch[2].replace(/,/g, '')) : null;
+        const dep_stage = depStageMatch ? depStageMatch[1] : null;
+        const lock_reason = lockMatch ? lockMatch[1].trim() : null;
+
+        // Extract unit description before ": automated $"
+        let unit_desc = null;
+        if (costMatch) {
+          const idx = cm.indexOf(costMatch[0]);
+          const before = cm.slice(0, idx).replace(/:\s*$/, '');
+          const solvedIdx = before.lastIndexOf('If solved:');
+          unit_desc = (solvedIdx >= 0 ? before.slice(solvedIdx + 10) : before).trim();
+        }
+
+        const searchBlob = [
+          raw.id,
+          raw.rank,
+          raw.premium_product,
+          raw.standard_product,
+          raw.cause,
+          raw.verdict,
+          raw.cost_model,
+          raw.deployment,
+          raw.pool_grade
+        ].join(' ').toLowerCase();
+
+        return {
+          ...raw,
+          rank,
+          price_ratio,
+          pool_usd,
+          prize_usd,
+          scalability,
+          causeTokens,
+          base_mult,
+          low_mult,
+          high_mult,
+          auto_cost_str,
+          curr_cost_str,
+          auto_cost_num,
+          curr_cost_num,
+          dep_stage,
+          lock_reason,
+          meetsGate4,
+          unit_desc,
+          searchBlob
+        };
+      }
+
+      /* ----------------------------------------------------------------------
+         4. FORMATTING UTILITIES
+         ---------------------------------------------------------------------- */
+      function fmtUSD(val) {
+        if (val == null || isNaN(val)) return '—';
+        if (val >= 1e9) return '$' + (val / 1e9).toFixed(2).replace(/\.00$/, '') + 'B';
+        if (val >= 1e6) return '$' + (val / 1e6).toFixed(1).replace(/\.0$/, '') + 'M';
+        if (val >= 1e3) return '$' + (val / 1e3).toFixed(0) + 'k';
+        return '$' + val.toFixed(0);
+      }
+
+      function fmtUSDCompact(val) {
+        if (val >= 1e9) return '$' + (val / 1e9).toFixed(1).replace(/\.0$/, '') + 'B';
+        if (val >= 1e6) return '$' + (val / 1e6).toFixed(0) + 'M';
+        return '$' + val;
+      }
+
+      function fmtRatio(r) {
+        if (r == null || isNaN(r)) return '—';
+        const s = r >= 10 ? r.toFixed(1).replace(/\.0$/, '') : r.toFixed(2).replace(/0$/, '').replace(/\.0$/, '');
+        return s + '×';
+      }
+
+      function fmtMult(m) {
+        if (m == null || isNaN(m)) return '—';
+        return m.toFixed(1) + '×';
+      }
+
+      function escHTML(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function verdictPillHTML(verdict) {
+        const m = VERDICT_META[verdict] || { short: verdict, cls: 'v-fails' };
+        return `<span class="pill ${m.cls}"><span class="pill-dot"></span>${escHTML(m.short)}</span>`;
+      }
+
+      /* ----------------------------------------------------------------------
+         5. GLOBAL APPLICATION STATE
+         ---------------------------------------------------------------------- */
+      const csvRaw = document.getElementById('csv-data').textContent.trim();
+      const DATA = parseCSV(csvRaw);
+      const DATA_BY_ID = Object.fromEntries(DATA.map((d) => [d.id, d]));
+
+      const state = {
+        verdict: 'ALL',
+        cause: 'ALL',
+        grade: 'ALL',
+        search: '',
+        chartMode: 'dim', // 'dim' or 'hide'
+        sortKey: 'rank',
+        sortDir: 'asc',
+        expandedIds: new Set(),
+        ffFilter: 'ALL',
+        ffSort: 'multiple'
+      };
+
+      /* ----------------------------------------------------------------------
+         6. COMPUTED FILTERING & SORTING
+         ---------------------------------------------------------------------- */
+      function matchesFilters(d) {
+        if (state.verdict !== 'ALL' && d.verdict !== state.verdict) return false;
+        if (state.grade !== 'ALL' && d.pool_grade !== state.grade) return false;
+        if (state.cause !== 'ALL' && !d.causeTokens.includes(state.cause)) return false;
+        if (state.search) {
+          const q = state.search.toLowerCase();
+          if (!d.searchBlob.includes(q)) return false;
+        }
+        return true;
+      }
+
+      function getFilteredData() {
+        return DATA.filter(matchesFilters);
+      }
+
+      function getSortedData(rows) {
+        const key = state.sortKey;
+        const dir = state.sortDir === 'asc' ? 1 : -1;
+        return [...rows].sort((a, b) => {
+          let va = a[key];
+          let vb = b[key];
+
+          // Push nulls to bottom regardless of direction
+          if (va == null && vb == null) return a.rank - b.rank;
+          if (va == null) return 1;
+          if (vb == null) return -1;
+
+          if (typeof va === 'number' && typeof vb === 'number') {
+            return (va - vb) * dir;
+          }
+          return String(va).localeCompare(String(vb)) * dir;
+        });
+      }
+
+      /* ----------------------------------------------------------------------
+         7. RENDER SUMMARY STAT TILES & VERDICT DISTRIBUTION BAR
+         ---------------------------------------------------------------------- */
+      function renderSummary() {
+        const total = DATA.length;
+        const totalPool = DATA.reduce((s, d) => s + d.pool_usd, 0);
+        const totalPrize = DATA.reduce((s, d) => s + d.prize_usd, 0);
+
+        const byVerdict = {};
+        VERDICT_ORDER.forEach((v) => { byVerdict[v] = []; });
+        DATA.forEach((d) => {
+          if (!byVerdict[d.verdict]) byVerdict[d.verdict] = [];
+          byVerdict[d.verdict].push(d);
+        });
+
+        document.getElementById('meta-count').textContent = `${total} Premium Markets Assessed`;
+        document.getElementById('lead-total').textContent = total;
+        document.getElementById('dist-total-label').textContent = total;
+
+        const openRow = byVerdict['Open opportunity'][0];
+        const candRow = byVerdict['Candidate'][0];
+        const ffRows = byVerdict['Already proven elsewhere (fast-follow)'];
+        const ffGate4 = ffRows.filter((d) => d.meetsGate4).length;
+        const ffPrize = ffRows.reduce((s, d) => s + d.prize_usd, 0);
+        const feasRows = byVerdict['Feasible, below 10x'];
+        const feasPrize = feasRows.reduce((s, d) => s + d.prize_usd, 0);
+        const lockedRows = byVerdict['Locked'];
+        const solvedRows = byVerdict['Already solved'];
+        const failsRows = byVerdict['Fails'];
+
+        const tiles = [
+          {
+            label: 'Markets Assessed',
+            value: String(total),
+            sub: `Pool ${fmtUSD(totalPool)} · Prize ${fmtUSD(totalPrize)}`,
+            color: '#18181b',
+            verdict: 'ALL'
+          },
+          {
+            label: 'Open Opportunity',
+            value: String(byVerdict['Open opportunity'].length),
+            sub: `Live-line fibre (${fmtMult(openRow.base_mult)} base · ${fmtUSD(openRow.prize_usd)} prize)`,
+            color: VERDICT_META['Open opportunity'].color,
+            verdict: 'Open opportunity'
+          },
+          {
+            label: 'Candidate',
+            value: String(byVerdict['Candidate'].length),
+            sub: `24h 1:1 home care (${fmtMult(candRow.base_mult)} base · ${fmtUSD(candRow.prize_usd)} prize)`,
+            color: VERDICT_META['Candidate'].color,
+            verdict: 'Candidate'
+          },
+          {
+            label: 'Proven Fast-Follows',
+            value: String(ffRows.length),
+            sub: `${ffGate4} clear gate-4 bar · ${fmtUSD(ffPrize)} combined prize`,
+            color: VERDICT_META['Already proven elsewhere (fast-follow)'].color,
+            verdict: 'Already proven elsewhere (fast-follow)'
+          },
+          {
+            label: 'Feasible, Below 10×',
+            value: String(feasRows.length),
+            sub: `Sub-10× economics · ${fmtUSD(feasPrize)} prize`,
+            color: VERDICT_META['Feasible, below 10x'].color,
+            verdict: 'Feasible, below 10x'
+          },
+          {
+            label: 'Locked · Solved · Fails',
+            value: `${lockedRows.length} · ${solvedRows.length} · ${failsRows.length}`,
+            sub: `${lockedRows.length} locked, ${solvedRows.length} solved, ${failsRows.length} fail`,
+            color: VERDICT_META['Locked'].color,
+            verdict: 'Locked'
+          }
+        ];
+
+        const grid = document.getElementById('stat-grid');
+        grid.innerHTML = tiles.map((t) => `
+          <div class="stat-tile clickable" data-jump-verdict="${escHTML(t.verdict)}" tabindex="0" role="button" aria-label="Filter by ${escHTML(t.label)}">
+            <div class="stat-tile-top">
+              <span class="stat-label">${escHTML(t.label)}</span>
+              <span class="stat-dot" style="background:${t.color};"></span>
+            </div>
+            <div class="stat-value tabular">${escHTML(t.value)}</div>
+            <div class="stat-sub tabular">${escHTML(t.sub)}</div>
+          </div>
+        `).join('');
+
+        // Distribution bar & legend
+        const distBar = document.getElementById('dist-bar');
+        const distLegend = document.getElementById('dist-legend');
+
+        distBar.innerHTML = VERDICT_ORDER.map((v) => {
+          const count = byVerdict[v].length;
+          const pct = (count / total) * 100;
+          const meta = VERDICT_META[v];
+          return `<div class="dist-seg" data-jump-verdict="${escHTML(v)}" style="width:${pct}%;background:${meta.color};" title="${escHTML(v)}: ${count} (${pct.toFixed(1)}%)"></div>`;
+        }).join('');
+
+        distLegend.innerHTML = VERDICT_ORDER.map((v) => {
+          const count = byVerdict[v].length;
+          const meta = VERDICT_META[v];
+          return `
+            <button type="button" class="dist-legend-item" data-jump-verdict="${escHTML(v)}">
+              <span class="swatch" style="background:${meta.color};"></span>
+              <span>${escHTML(meta.short)}</span>
+              <strong class="tabular">${count}</strong>
+            </button>
+          `;
+        }).join('');
+
+        // Wire quick-filter clicks on tiles & distribution bar
+        document.querySelectorAll('[data-jump-verdict]').forEach((el) => {
+          const handler = () => {
+            const v = el.getAttribute('data-jump-verdict');
+            state.verdict = v;
+            syncControlsFromState();
+            renderAllDynamic();
+            document.getElementById('chart').scrollIntoView({ behavior: 'smooth', block: 'start' });
+          };
+          el.addEventListener('click', handler);
+          el.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              handler();
+            }
+          });
+        });
+      }
+
+      /* ----------------------------------------------------------------------
+         8. POPULATE FILTER DROPDOWNS & CHART LEGEND
+         ---------------------------------------------------------------------- */
+      function initFilterOptions() {
+        const verdictSel = document.getElementById('filter-verdict');
+        VERDICT_ORDER.forEach((v) => {
+          const count = DATA.filter((d) => d.verdict === v).length;
+          const opt = document.createElement('option');
+          opt.value = v;
+          opt.textContent = `${v} (${count})`;
+          verdictSel.appendChild(opt);
+        });
+
+        // Gather distinct normalized causes
+        const causeCounts = {};
+        DATA.forEach((d) => {
+          d.causeTokens.forEach((c) => {
+            causeCounts[c] = (causeCounts[c] || 0) + 1;
+          });
+        });
+        const causes = Object.keys(causeCounts).sort((a, b) => causeCounts[b] - causeCounts[a]);
+        const causeSel = document.getElementById('filter-cause');
+        causes.forEach((c) => {
+          const opt = document.createElement('option');
+          opt.value = c;
+          const label = c.charAt(0).toUpperCase() + c.slice(1);
+          opt.textContent = `Includes: ${label} (${causeCounts[c]})`;
+          causeSel.appendChild(opt);
+        });
+
+        // Build interactive legend chips above chart
+        const legend = document.getElementById('chart-legend');
+        const allBtn = `<button type="button" class="legend-btn active" data-legend-verdict="ALL">All (${DATA.length})</button>`;
+        const vBtns = VERDICT_ORDER.map((v) => {
+          const m = VERDICT_META[v];
+          const c = DATA.filter((d) => d.verdict === v).length;
+          return `<button type="button" class="legend-btn" data-legend-verdict="${escHTML(v)}"><span class="legend-swatch" style="background:${m.color};"></span>${escHTML(m.short)} (${c})</button>`;
+        }).join('');
+        legend.innerHTML = allBtn + vBtns;
+
+        legend.addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-legend-verdict]');
+          if (!btn) return;
+          const val = btn.getAttribute('data-legend-verdict');
+          state.verdict = (state.verdict === val && val !== 'ALL') ? 'ALL' : val;
+          syncControlsFromState();
+          renderAllDynamic();
+        });
+      }
+
+      /* ----------------------------------------------------------------------
+         9. INTERACTIVE LOG-LOG BUBBLE CHART (PURE INLINE SVG)
+         ---------------------------------------------------------------------- */
+      const tooltipEl = document.getElementById('chart-tooltip');
+
+      function showTooltip(d, clientX, clientY) {
+        const meta = VERDICT_META[d.verdict] || { color: '#999', short: d.verdict };
+        const multText = d.base_mult != null
+          ? (d.verdict === 'Locked' ? `${fmtMult(d.base_mult)} (if solved)` : `${fmtMult(d.base_mult)} base`)
+          : 'Not modelled';
+
+        tooltipEl.innerHTML = `
+          <div class="tt-header">
+            <span>Rank #${d.rank} · ${escHTML(d.id)}</span>
+            <span style="color:${meta.color};filter:brightness(1.35);">${escHTML(meta.short)}</span>
+          </div>
+          <div class="tt-title">${escHTML(d.premium_product)}</div>
+          <div class="tt-grid tabular">
+            <div class="tt-kv"><span>Price Ratio</span><strong>${fmtRatio(d.price_ratio)}</strong></div>
+            <div class="tt-kv"><span>Pool (Grade ${escHTML(d.pool_grade)})</span><strong>${fmtUSD(d.pool_usd)}</strong></div>
+            <div class="tt-kv"><span>Prize (USD)</span><strong>${fmtUSD(d.prize_usd)}</strong></div>
+            <div class="tt-kv"><span>Modelled Cut</span><strong>${escHTML(multText)}</strong></div>
+          </div>
+          <div class="tt-cta">Click bubble to open full cost model &amp; deployment</div>
+        `;
+        tooltipEl.classList.add('visible');
+        positionTooltip(clientX, clientY);
+      }
+
+      function positionTooltip(clientX, clientY) {
+        const pad = 14;
+        const rect = tooltipEl.getBoundingClientRect();
+        let x = clientX + pad;
+        let y = clientY - rect.height / 2;
+
+        if (x + rect.width > window.innerWidth - 10) {
+          x = clientX - rect.width - pad;
+        }
+        if (x < 10) x = 10;
+        if (y < 10) y = 10;
+        if (y + rect.height > window.innerHeight - 10) {
+          y = window.innerHeight - rect.height - 10;
+        }
+        tooltipEl.style.left = x + 'px';
+        tooltipEl.style.top = y + 'px';
+      }
+
+      function hideTooltip() {
+        tooltipEl.classList.remove('visible');
+      }
+
+      function renderBubbleChart() {
+        const stage = document.getElementById('chart-stage');
+        const width = Math.max(stage.clientWidth || 900, 320);
+        const isCompact = width < 600;
+        const height = isCompact ? 420 : 520;
+
+        const margin = {
+          top: 26,
+          right: isCompact ? 22 : 34,
+          bottom: 52,
+          left: isCompact ? 56 : 74
+        };
+        const plotW = width - margin.left - margin.right;
+        const plotH = height - margin.top - margin.bottom;
+
+        // Log scale domains covering all 102 CSV rows cleanly
+        const xMin = 1.0;
+        const xMax = 55.0;
+        const yMin = 8e5;    // $800k (below $1M min)
+        const yMax = 3.2e10; // $32B (above $20B max)
+
+        const logXMin = Math.log10(xMin);
+        const logXMax = Math.log10(xMax);
+        const logYMin = Math.log10(yMin);
+        const logYMax = Math.log10(yMax);
+
+        const sx = (v) => margin.left + ((Math.log10(Math.max(v, xMin)) - logXMin) / (logXMax - logXMin)) * plotW;
+        const sy = (v) => margin.top + plotH - ((Math.log10(Math.max(v, yMin)) - logYMin) / (logYMax - logYMin)) * plotH;
+
+        // Bubble radius proportional to sqrt(prize_usd) so area ~ prize_usd
+        const maxPrize = Math.max(...DATA.map((d) => d.prize_usd));
+        const maxR = isCompact ? 22 : 30;
+        const minR = isCompact ? 4.5 : 5.5;
+        const sr = (prize) => minR + Math.sqrt(Math.max(prize, 0) / maxPrize) * (maxR - minR);
+
+        // Axis ticks
+        const xTicks = isCompact ? [1, 2, 5, 10, 25, 50] : [1, 1.5, 2, 3, 5, 10, 20, 50];
+        const yTicks = [1e6, 1e7, 1e8, 1e9, 1e10];
+
+        const svgParts = [];
+        svgParts.push(`<svg viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" role="img" aria-label="Interactive bubble chart of price ratio versus addressable market pool">`);
+
+        // Background plot frame
+        svgParts.push(`<rect x="${margin.left}" y="${margin.top}" width="${plotW}" height="${plotH}" fill="#fcfbf9" rx="6" stroke="#ece9e2" stroke-width="1"/>`);
+
+        // Vertical gridlines (X log ticks)
+        xTicks.forEach((t) => {
+          const x = sx(t);
+          svgParts.push(`<line x1="${x}" y1="${margin.top}" x2="${x}" y2="${margin.top + plotH}" stroke="#ece9e2" stroke-width="1" stroke-dasharray="${t === 10 ? '4,3' : '0'}"/>`);
+          svgParts.push(`<text x="${x}" y="${margin.top + plotH + 18}" text-anchor="middle" font-size="11" fill="#78716c" class="tabular">${t}×</text>`);
+        });
+
+        // Horizontal gridlines (Y log ticks)
+        yTicks.forEach((t) => {
+          const y = sy(t);
+          svgParts.push(`<line x1="${margin.left}" y1="${y}" x2="${margin.left + plotW}" y2="${y}" stroke="#ece9e2" stroke-width="1"/>`);
+          svgParts.push(`<text x="${margin.left - 10}" y="${y + 4}" text-anchor="end" font-size="11" fill="#78716c" class="tabular">${fmtUSDCompact(t)}</text>`);
+        });
+
+        // Axis titles
+        svgParts.push(`<text x="${margin.left + plotW / 2}" y="${height - 8}" text-anchor="middle" font-size="12" font-weight="600" fill="#44403c">Price Ratio (Premium ÷ Standard, log scale)</text>`);
+        svgParts.push(`<text transform="translate(16, ${margin.top + plotH / 2}) rotate(-90)" text-anchor="middle" font-size="12" font-weight="600" fill="#44403c">Addressable Pool (USD, log scale)</text>`);
+
+        // Sort bubbles: largest first, and ensure Open Opportunity & Candidate draw on top
+        const priority = { 'Open opportunity': 3, 'Candidate': 2 };
+        const sortedBubbles = [...DATA].sort((a, b) => {
+          const pa = priority[a.verdict] || 0;
+          const pb = priority[b.verdict] || 0;
+          if (pa !== pb) return pa - pb;
+          return b.prize_usd - a.prize_usd;
+        });
+
+        // Draw bubbles
+        sortedBubbles.forEach((d) => {
+          const match = matchesFilters(d);
+          if (!match && state.chartMode === 'hide') return;
+
+          const cx = sx(d.price_ratio);
+          const cy = sy(d.pool_usd);
+          const r = sr(d.prize_usd);
+          const meta = VERDICT_META[d.verdict] || { color: '#8c857b' };
+          const isSpotlight = d.id === 'f04' || d.id === 's11g';
+
+          const fillOpacity = match ? (isSpotlight ? 0.92 : 0.72) : 0.09;
+          const strokeOpacity = match ? 0.95 : 0.14;
+          const strokeColor = isSpotlight ? '#18181b' : meta.color;
+          const strokeW = isSpotlight ? 2 : 1.1;
+
+          // Subtle spotlight outer ring for f04 & s11g when visible
+          if (isSpotlight && match) {
+            svgParts.push(`<circle cx="${cx}" cy="${cy}" r="${r + 4.5}" fill="none" stroke="${meta.color}" stroke-width="1.6" stroke-dasharray="3,2.5" opacity="0.9"/>`);
+          }
+
+          svgParts.push(
+            `<circle class="bubble-node" data-id="${escHTML(d.id)}" cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${r.toFixed(1)}" ` +
+            `fill="${meta.color}" fill-opacity="${fillOpacity}" stroke="${strokeColor}" stroke-opacity="${strokeOpacity}" stroke-width="${strokeW}" ` +
+            `tabindex="${match ? 0 : -1}" role="button" aria-label="${escHTML(d.premium_product)}: price ratio ${fmtRatio(d.price_ratio)}, pool ${fmtUSD(d.pool_usd)}, verdict ${escHTML(d.verdict)}"/>`
+          );
+        });
+
+        // Editorial callout labels for key narrative points (only when visible & space allows)
+        if (!isCompact) {
+          const callouts = [
+            { id: 'f04', label: 'Live-line fibre (5.2× · Open)', dx: 18, dy: -26, align: 'start' },
+            { id: 's11g', label: '24h 1:1 home care (5.1× · Candidate)', dx: 24, dy: -24, align: 'start' },
+            { id: 's16b', label: 'Gas-main sealing (16.3× · Fast-follow)', dx: 16, dy: 24, align: 'start' },
+            { id: 'i02', label: 'Wildfire coating (10.6× · Fast-follow)', dx: 16, dy: 20, align: 'start' }
+          ];
+
+          callouts.forEach((c) => {
+            const d = DATA_BY_ID[c.id];
+            if (!d || !matchesFilters(d)) return;
+            const cx = sx(d.price_ratio);
+            const cy = sy(d.pool_usd);
+            const r = sr(d.prize_usd);
+            const meta = VERDICT_META[d.verdict];
+            const tx = cx + c.dx;
+            const ty = cy + c.dy;
+
+            svgParts.push(`<line x1="${cx}" y1="${cy + (c.dy < 0 ? -r - 3 : r + 3)}" x2="${tx}" y2="${ty + (c.dy < 0 ? 4 : -4)}" stroke="${meta.color}" stroke-width="1.2" opacity="0.8"/>`);
+            svgParts.push(`<text x="${tx + 3}" y="${ty}" text-anchor="${c.align}" font-size="11" font-weight="700" fill="#18181b" style="paint-order:stroke;stroke:#faf9f6;stroke-width:3px;stroke-linejoin:round;">${escHTML(c.label)}</text>`);
+          });
+        }
+
+        svgParts.push('</svg>');
+        stage.innerHTML = svgParts.join('');
+
+        // Render proportional bubble size legend
+        const sizeSamples = [1e8, 1e9, 5e9];
+        document.getElementById('size-legend').innerHTML =
+          '<span style="font-weight:600;color:var(--ink-secondary);">Bubble area = Prize:</span>' +
+          sizeSamples.map((val) => {
+            const r = Math.round(sr(val));
+            const d = r * 2 + 2;
+            return `<span class="size-item"><svg width="${d}" height="${d}" aria-hidden="true"><circle cx="${d / 2}" cy="${d / 2}" r="${r}" fill="rgba(82,98,119,0.18)" stroke="#526277" stroke-width="1"/></svg><span class="tabular">${fmtUSDCompact(val)}</span></span>`;
+          }).join('');
+
+        // Attach hover, move, focus, and click interactions to bubbles
+        stage.querySelectorAll('.bubble-node').forEach((node) => {
+          const id = node.getAttribute('data-id');
+          const rec = DATA_BY_ID[id];
+          if (!rec) return;
+
+          node.addEventListener('mouseenter', (e) => {
+            node.setAttribute('stroke-width', '2.5');
+            showTooltip(rec, e.clientX, e.clientY);
+          });
+          node.addEventListener('mousemove', (e) => {
+            positionTooltip(e.clientX, e.clientY);
+          });
+          node.addEventListener('mouseleave', () => {
+            const isSpot = rec.id === 'f04' || rec.id === 's11g';
+            node.setAttribute('stroke-width', isSpot ? '2' : '1.1');
+            hideTooltip();
+          });
+          node.addEventListener('click', () => {
+            hideTooltip();
+            openDetailModal(rec);
+          });
+          node.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              openDetailModal(rec);
+            }
+          });
+        });
+      }
+
+      /* ----------------------------------------------------------------------
+         10. FEATURE CARDS WITH BEFORE / AFTER PROCESS DIAGRAMS
+         ---------------------------------------------------------------------- */
+      function buildProcessDiagramHTML(id) {
+        const proc = PROCESS_DIAGRAMS[id];
+        if (!proc) return '';
+
+        const renderSteps = (steps) => steps.map((txt, idx) => {
+          const arrow = idx < steps.length - 1 ? '<span class="step-arrow" aria-hidden="true">→</span>' : '';
+          return `<div class="step-node"><span class="step-num">${idx + 1}</span><span>${escHTML(txt)}</span></div>${arrow}`;
+        }).join('');
+
+        return `
+          <div class="process-box" aria-label="Before and after process comparison">
+            <div class="process-lane before">
+              <div class="lane-tag">Before · Manual / Conventional</div>
+              <div class="step-flow">${renderSteps(proc.before)}</div>
+            </div>
+            <div class="process-lane after">
+              <div class="lane-tag">After · Automated System</div>
+              <div class="step-flow">${renderSteps(proc.after)}</div>
+            </div>
+          </div>
+        `;
+      }
+
+      function buildFeatureCardHTML(d, accentClass, extraBadgeHTML) {
+        const proc = PROCESS_DIAGRAMS[d.id];
+        const rangeStr = (d.low_mult != null && d.high_mult != null)
+          ? `Range ${fmtMult(d.low_mult)}–${fmtMult(d.high_mult)}`
+          : '';
+        const unitCostStr = (d.auto_cost_str && d.curr_cost_str)
+          ? `${d.auto_cost_str} vs ${d.curr_cost_str}`
+          : '—';
+
+        return `
+          <article class="feature-card ${accentClass}">
+            <div class="fc-head">
+              <div class="fc-badges">
+                <span class="fc-rank">#${d.rank} · ${escHTML(d.id)}</span>
+                ${verdictPillHTML(d.verdict)}
+                ${extraBadgeHTML || ''}
+              </div>
+              <span class="grade-badge grade-${escHTML(d.pool_grade)}" title="Pool Grade ${escHTML(d.pool_grade)}">${escHTML(d.pool_grade)}</span>
+            </div>
+
+            <div>
+              <h4 class="fc-title">${escHTML(d.premium_product)}</h4>
+              <p class="fc-vs">vs. ${escHTML(d.standard_product || 'Standard baseline')}</p>
+            </div>
+
+            <div class="fc-metrics tabular">
+              <div>
+                <div class="fc-metric-label">Base Savings</div>
+                <div class="fc-metric-val">${fmtMult(d.base_mult)}</div>
+                <div class="fc-metric-sub">${escHTML(rangeStr)}</div>
+              </div>
+              <div>
+                <div class="fc-metric-label">Auto vs. Current</div>
+                <div class="fc-metric-val" style="font-size:0.86rem;">${escHTML(unitCostStr)}</div>
+                <div class="fc-metric-sub">${escHTML(d.dep_stage || '—')}</div>
+              </div>
+              <div>
+                <div class="fc-metric-label">Prize / Pool</div>
+                <div class="fc-metric-val">${fmtUSD(d.prize_usd)}</div>
+                <div class="fc-metric-sub">Pool ${fmtUSD(d.pool_usd)} · ${fmtRatio(d.price_ratio)}</div>
+              </div>
+            </div>
+
+            ${proc && proc.note ? `<p class="fc-cost-note">${escHTML(proc.note)}</p>` : ''}
+
+            ${buildProcessDiagramHTML(d.id)}
+
+            <div class="fc-deploy">
+              <strong>Deployment</strong>
+              <span>${escHTML(d.deployment && d.deployment !== 'none' ? d.deployment : 'None (D0)')}</span>
+            </div>
+
+            <div class="fc-footer">
+              <div style="display:flex;gap:0.35rem;flex-wrap:wrap;">
+                ${d.causeTokens.map((c) => `<span class="tag-chip">${escHTML(c)}</span>`).join('')}
+              </div>
+              <button type="button" class="link-btn" data-open-modal="${escHTML(d.id)}">Full cost model →</button>
+            </div>
+          </article>
+        `;
+      }
+
+      function renderFeaturedSection() {
+        // 1. Open opportunity & Candidate spotlight cards
+        const f04 = DATA_BY_ID['f04'];
+        const s11g = DATA_BY_ID['s11g'];
+        const spotlight = document.getElementById('spotlight-grid');
+        spotlight.innerHTML =
+          buildFeatureCardHTML(f04, 'accent-open', '<span class="tag-chip" style="background:#e7f6f1;color:#0d7a5f;border-color:#a7f3d0;">Borderline · 10.0× vs underground</span>') +
+          buildFeatureCardHTML(s11g, 'accent-candidate', '<span class="tag-chip" style="background:#fef3e2;color:#b45309;border-color:#fde68a;">D0 · Unproven commercially</span>');
+
+        // 2. Fast-follows (18)
+        renderFastFollows();
+      }
+
+      function renderFastFollows() {
+        let ffRows = DATA.filter((d) => d.verdict === 'Already proven elsewhere (fast-follow)');
+
+        if (state.ffFilter === 'GATE4') {
+          ffRows = ffRows.filter((d) => d.meetsGate4);
+        } else if (state.ffFilter === 'BELOW') {
+          ffRows = ffRows.filter((d) => !d.meetsGate4);
+        }
+
+        if (state.ffSort === 'multiple') {
+          ffRows.sort((a, b) => (b.base_mult ?? -1) - (a.base_mult ?? -1));
+        } else if (state.ffSort === 'prize') {
+          ffRows.sort((a, b) => b.prize_usd - a.prize_usd);
+        } else {
+          ffRows.sort((a, b) => a.rank - b.rank);
+        }
+
+        const grid = document.getElementById('ff-grid');
+        grid.innerHTML = ffRows.map((d) => {
+          const accent = d.meetsGate4 ? 'accent-fast-gate4' : 'accent-fast';
+          const badge = d.meetsGate4
+            ? '<span class="tag-chip" style="background:#dbeafe;color:#1d4ed8;border-color:#93c5fd;font-weight:700;">Meets gate-4 bar</span>'
+            : '<span class="tag-chip">Proof point, below gate-4 bar</span>';
+          return buildFeatureCardHTML(d, accent, badge);
+        }).join('');
+      }
+
+      /* ----------------------------------------------------------------------
+         11. SORTABLE & EXPANDABLE CATALOGUE TABLE
+         ---------------------------------------------------------------------- */
+      function buildCostBarHTML(d) {
+        if (d.auto_cost_num == null || d.curr_cost_num == null) return '';
+        const maxVal = Math.max(d.auto_cost_num, d.curr_cost_num, 0.0001);
+        const autoPct = Math.max((d.auto_cost_num / maxVal) * 100, d.auto_cost_num > 0 ? 2 : 0);
+        const currPct = Math.max((d.curr_cost_num / maxVal) * 100, d.curr_cost_num > 0 ? 2 : 0);
+        const autoColor = d.auto_cost_num <= d.curr_cost_num ? 'var(--c-open)' : 'var(--c-locked)';
+
+        return `
+          <div class="cost-compare-bar tabular">
+            <div class="cc-row">
+              <span class="cc-name">Automated</span>
+              <div class="cc-track"><div class="cc-fill-auto" style="width:${autoPct.toFixed(1)}%;background:${autoColor};"></div></div>
+              <span class="cc-val">${escHTML(d.auto_cost_str)}</span>
+            </div>
+            <div class="cc-row">
+              <span class="cc-name">Current</span>
+              <div class="cc-track"><div class="cc-fill-curr" style="width:${currPct.toFixed(1)}%;"></div></div>
+              <span class="cc-val">${escHTML(d.curr_cost_str)}</span>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderTable() {
+        const filtered = getFilteredData();
+        const sorted = getSortedData(filtered);
+        const tbody = document.getElementById('catalogue-tbody');
+
+        document.getElementById('table-count').textContent = `Showing ${sorted.length} of ${DATA.length} markets`;
+
+        if (sorted.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="9" class="empty-state">No markets match the current filters. Try clearing your search or resetting filters.</td></tr>`;
+          return;
+        }
+
+        const html = [];
+        sorted.forEach((d) => {
+          const isExpanded = state.expandedIds.has(d.id);
+          let multCell = '—';
+          if (d.base_mult != null) {
+            multCell = d.verdict === 'Locked'
+              ? `<span style="color:var(--ink-muted);" title="Modelled multiple if capability lock is solved">${fmtMult(d.base_mult)}*</span>`
+              : `<strong>${fmtMult(d.base_mult)}</strong>`;
+          }
+
+          html.push(`
+            <tr class="data-row ${isExpanded ? 'expanded' : ''}" data-row-id="${escHTML(d.id)}" tabindex="0" aria-expanded="${isExpanded}">
+              <td>
+                <button type="button" class="chevron-btn" aria-label="Toggle details for ${escHTML(d.premium_product)}">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                </button>
+              </td>
+              <td class="num tabular" style="font-weight:600;color:var(--ink-secondary);">${d.rank}</td>
+              <td>
+                <div class="prod-name"><span class="id-code">${escHTML(d.id)}</span>${escHTML(d.premium_product)}</div>
+                ${d.standard_product ? `<div class="prod-std">vs. ${escHTML(d.standard_product)}</div>` : ''}
+              </td>
+              <td class="num tabular">${fmtRatio(d.price_ratio)}</td>
+              <td class="num tabular">${fmtUSD(d.pool_usd)}</td>
+              <td style="text-align:center;"><span class="grade-badge grade-${escHTML(d.pool_grade)}">${escHTML(d.pool_grade)}</span></td>
+              <td class="num tabular" style="font-weight:600;">${fmtUSD(d.prize_usd)}</td>
+              <td class="num tabular">${multCell}</td>
+              <td>${verdictPillHTML(d.verdict)}</td>
+            </tr>
+          `);
+
+          if (isExpanded) {
+            const costText = d.cost_model || 'No cost model recorded in CSV (market already solved or fails structural screen).';
+            const deployText = d.deployment || 'None recorded';
+            html.push(`
+              <tr class="detail-row" data-detail-for="${escHTML(d.id)}">
+                <td colspan="9">
+                  <div class="detail-box">
+                    <div>
+                      <div class="detail-label">Cost Model (Verbatim from CSV)</div>
+                      <p class="detail-text">${escHTML(costText)}</p>
+                      ${buildCostBarHTML(d)}
+                    </div>
+                    <div>
+                      <div class="detail-label">Deployment Footprint</div>
+                      <p class="detail-text">${escHTML(deployText)}</p>
+                      <div class="detail-meta-list">
+                        ${d.dep_stage ? `<span class="tag-chip">Stage ${escHTML(d.dep_stage)}</span>` : ''}
+                        <span class="tag-chip">Scalability ${d.scalability}/3</span>
+                        <span class="tag-chip">Cause: ${escHTML(d.cause)}</span>
+                      </div>
+                      <div style="margin-top:0.75rem;">
+                        <button type="button" class="link-btn" data-open-modal="${escHTML(d.id)}">Open full inspection card →</button>
+                      </div>
+                    </div>
+                  </div>
+                </td>
+              </tr>
+            `);
+          }
+        });
+
+        tbody.innerHTML = html.join('');
+      }
+
+      /* ----------------------------------------------------------------------
+         12. DETAIL MODAL
+         ---------------------------------------------------------------------- */
+      const modalBackdrop = document.getElementById('detail-modal');
+      const modalBody = document.getElementById('modal-body');
+
+      function openDetailModal(d) {
+        const rangeText = (d.low_mult != null && d.high_mult != null)
+          ? `${fmtMult(d.base_mult)} base (low ${fmtMult(d.low_mult)}, high ${fmtMult(d.high_mult)})`
+          : 'Not modelled';
+
+        modalBody.innerHTML = `
+          <div class="fc-badges">
+            <span class="fc-rank">Rank #${d.rank} · ID ${escHTML(d.id)}</span>
+            ${verdictPillHTML(d.verdict)}
+            <span class="grade-badge grade-${escHTML(d.pool_grade)}">${escHTML(d.pool_grade)}</span>
+            ${d.dep_stage ? `<span class="tag-chip">Deployment ${escHTML(d.dep_stage)}</span>` : ''}
+          </div>
+          <h3 class="modal-title" id="modal-title">${escHTML(d.premium_product)}</h3>
+          <p class="fc-vs" style="margin-bottom:1rem;">Compared against: <strong>${escHTML(d.standard_product || 'Not specified in CSV')}</strong></p>
+
+          <div class="fc-metrics tabular">
+            <div>
+              <div class="fc-metric-label">Price Ratio</div>
+              <div class="fc-metric-val">${fmtRatio(d.price_ratio)}</div>
+              <div class="fc-metric-sub">Premium ÷ Standard</div>
+            </div>
+            <div>
+              <div class="fc-metric-label">Pool (USD)</div>
+              <div class="fc-metric-val">${fmtUSD(d.pool_usd)}</div>
+              <div class="fc-metric-sub">Grade ${escHTML(d.pool_grade)}</div>
+            </div>
+            <div>
+              <div class="fc-metric-label">Prize (USD)</div>
+              <div class="fc-metric-val">${fmtUSD(d.prize_usd)}</div>
+              <div class="fc-metric-sub">Scalability ${d.scalability}/3</div>
+            </div>
+            <div>
+              <div class="fc-metric-label">Modelled Savings</div>
+              <div class="fc-metric-val">${d.base_mult != null ? fmtMult(d.base_mult) : '—'}</div>
+              <div class="fc-metric-sub">${d.verdict === 'Locked' ? 'If lock solved' : (d.low_mult != null ? `${fmtMult(d.low_mult)}–${fmtMult(d.high_mult)}` : '—')}</div>
+            </div>
+          </div>
+
+          <div class="modal-section">
+            <div class="detail-label">Cost Model</div>
+            <p class="detail-text">${escHTML(d.cost_model || 'No cost model recorded in CSV.')}</p>
+            ${buildCostBarHTML(d)}
+            ${d.low_mult != null ? `<p style="font-size:0.78rem;color:var(--ink-muted);margin:0.5rem 0 0 0;">Sensitivity range: ${escHTML(rangeText)}</p>` : ''}
+          </div>
+
+          <div class="modal-section">
+            <div class="detail-label">Deployment &amp; Cost Drivers</div>
+            <p class="detail-text" style="margin-bottom:0.55rem;">${escHTML(d.deployment || 'None recorded')}</p>
+            <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
+              <span class="tag-chip">Raw cause: ${escHTML(d.cause)}</span>
+              ${d.causeTokens.map((c) => `<span class="tag-chip">${escHTML(c)}</span>`).join('')}
+            </div>
+          </div>
+
+          ${PROCESS_DIAGRAMS[d.id] ? `
+            <div class="modal-section">
+              <div class="detail-label">Before vs. After Process</div>
+              ${buildProcessDiagramHTML(d.id)}
+            </div>
+          ` : ''}
+        `;
+
+        modalBackdrop.classList.add('open');
+        document.body.style.overflow = 'hidden';
+        document.getElementById('modal-close').focus();
+      }
+
+      function closeDetailModal() {
+        modalBackdrop.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+
+      /* ----------------------------------------------------------------------
+         13. SYNC UI CONTROLS & MASTER RENDER LOOP
+         ---------------------------------------------------------------------- */
+      function syncControlsFromState() {
+        document.getElementById('filter-verdict').value = state.verdict;
+        document.getElementById('filter-cause').value = state.cause;
+        document.getElementById('search-box').value = state.search;
+        document.getElementById('table-search-mirror').value = state.search;
+
+        document.querySelectorAll('#filter-grade button').forEach((b) => {
+          b.classList.toggle('active', b.getAttribute('data-grade') === state.grade);
+        });
+
+        document.querySelectorAll('#chart-legend .legend-btn').forEach((b) => {
+          b.classList.toggle('active', b.getAttribute('data-legend-verdict') === state.verdict);
+        });
+
+        document.getElementById('mode-dim').classList.toggle('active', state.chartMode === 'dim');
+        document.getElementById('mode-hide').classList.toggle('active', state.chartMode === 'hide');
+      }
+
+      function updateFilterSummary() {
+        const matched = getFilteredData();
+        const poolSum = matched.reduce((s, d) => s + d.pool_usd, 0);
+        const prizeSum = matched.reduce((s, d) => s + d.prize_usd, 0);
+        document.getElementById('filter-summary').innerHTML =
+          `Showing <strong>${matched.length}</strong> of ${DATA.length} markets · Combined pool <strong>${fmtUSD(poolSum)}</strong> · Combined prize <strong>${fmtUSD(prizeSum)}</strong>`;
+      }
+
+      function renderAllDynamic() {
+        updateFilterSummary();
+        renderBubbleChart();
+        renderTable();
+      }
+
+      /* ----------------------------------------------------------------------
+         14. EVENT LISTENERS
+         ---------------------------------------------------------------------- */
+      function bindEvents() {
+        // Primary filter controls
+        document.getElementById('filter-verdict').addEventListener('change', (e) => {
+          state.verdict = e.target.value;
+          syncControlsFromState();
+          renderAllDynamic();
+        });
+
+        document.getElementById('filter-cause').addEventListener('change', (e) => {
+          state.cause = e.target.value;
+          renderAllDynamic();
+        });
+
+        document.getElementById('filter-grade').addEventListener('click', (e) => {
+          const btn = e.target.closest('button[data-grade]');
+          if (!btn) return;
+          state.grade = btn.getAttribute('data-grade');
+          syncControlsFromState();
+          renderAllDynamic();
+        });
+
+        const onSearch = (val) => {
+          state.search = val.trim();
+          document.getElementById('search-box').value = val;
+          document.getElementById('table-search-mirror').value = val;
+          renderAllDynamic();
+        };
+
+        document.getElementById('search-box').addEventListener('input', (e) => onSearch(e.target.value));
+        document.getElementById('table-search-mirror').addEventListener('input', (e) => onSearch(e.target.value));
+
+        document.getElementById('btn-reset-filters').addEventListener('click', () => {
+          state.verdict = 'ALL';
+          state.cause = 'ALL';
+          state.grade = 'ALL';
+          state.search = '';
+          syncControlsFromState();
+          renderAllDynamic();
+        });
+
+        document.getElementById('mode-dim').addEventListener('click', () => {
+          state.chartMode = 'dim';
+          syncControlsFromState();
+          renderBubbleChart();
+        });
+
+        document.getElementById('mode-hide').addEventListener('click', () => {
+          state.chartMode = 'hide';
+          syncControlsFromState();
+          renderBubbleChart();
+        });
+
+        // Fast-follow sub-controls
+        document.getElementById('ff-filter-tabs').addEventListener('click', (e) => {
+          const btn = e.target.closest('button[data-ff]');
+          if (!btn) return;
+          state.ffFilter = btn.getAttribute('data-ff');
+          document.querySelectorAll('#ff-filter-tabs button').forEach((b) => {
+            b.classList.toggle('active', b === btn);
+          });
+          renderFastFollows();
+        });
+
+        document.getElementById('ff-sort').addEventListener('change', (e) => {
+          state.ffSort = e.target.value;
+          renderFastFollows();
+        });
+
+        // Table header sorting
+        document.querySelectorAll('table.catalogue thead th[data-sort]').forEach((th) => {
+          th.addEventListener('click', () => {
+            const key = th.getAttribute('data-sort');
+            if (state.sortKey === key) {
+              state.sortDir = state.sortDir === 'asc' ? 'desc' : 'asc';
+            } else {
+              state.sortKey = key;
+              // Default descending for numeric value metrics, ascending for rank/name/grade
+              state.sortDir = ['price_ratio', 'pool_usd', 'prize_usd', 'base_mult'].includes(key) ? 'desc' : 'asc';
+            }
+
+            document.querySelectorAll('table.catalogue thead th[data-sort]').forEach((h) => {
+              const isCur = h.getAttribute('data-sort') === state.sortKey;
+              h.classList.toggle('sorted', isCur);
+              const arrow = h.querySelector('.sort-arrow');
+              if (arrow) {
+                arrow.textContent = isCur ? (state.sortDir === 'asc' ? '▲' : '▼') : '↕';
+              }
+            });
+            renderTable();
+          });
+        });
+
+        // Table row expansion & modal triggers via event delegation
+        document.getElementById('catalogue-tbody').addEventListener('click', (e) => {
+          const modalBtn = e.target.closest('[data-open-modal]');
+          if (modalBtn) {
+            e.stopPropagation();
+            const rec = DATA_BY_ID[modalBtn.getAttribute('data-open-modal')];
+            if (rec) openDetailModal(rec);
+            return;
+          }
+
+          const row = e.target.closest('tr.data-row');
+          if (!row) return;
+          const id = row.getAttribute('data-row-id');
+          if (state.expandedIds.has(id)) {
+            state.expandedIds.delete(id);
+          } else {
+            state.expandedIds.add(id);
+          }
+          renderTable();
+        });
+
+        document.getElementById('catalogue-tbody').addEventListener('keydown', (e) => {
+          if (e.key !== 'Enter' && e.key !== ' ') return;
+          const row = e.target.closest('tr.data-row');
+          if (!row) return;
+          e.preventDefault();
+          const id = row.getAttribute('data-row-id');
+          if (state.expandedIds.has(id)) state.expandedIds.delete(id);
+          else state.expandedIds.add(id);
+          renderTable();
+        });
+
+        document.getElementById('btn-expand-all').addEventListener('click', () => {
+          getFilteredData().forEach((d) => state.expandedIds.add(d.id));
+          renderTable();
+        });
+
+        document.getElementById('btn-collapse-all').addEventListener('click', () => {
+          state.expandedIds.clear();
+          renderTable();
+        });
+
+        // Feature cards modal triggers
+        document.getElementById('featured').addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-open-modal]');
+          if (!btn) return;
+          const rec = DATA_BY_ID[btn.getAttribute('data-open-modal')];
+          if (rec) openDetailModal(rec);
+        });
+
+        // Modal dismissal
+        document.getElementById('modal-close').addEventListener('click', closeDetailModal);
+        modalBackdrop.addEventListener('click', (e) => {
+          if (e.target === modalBackdrop) closeDetailModal();
+        });
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && modalBackdrop.classList.contains('open')) {
+            closeDetailModal();
+          }
+        });
+
+        // Responsive redraw of SVG bubble chart on resize
+        let resizeTimer;
+        window.addEventListener('resize', () => {
+          clearTimeout(resizeTimer);
+          resizeTimer = setTimeout(renderBubbleChart, 120);
+        });
+      }
+
+      /* ----------------------------------------------------------------------
+         15. INITIALIZE APPLICATION
+         ---------------------------------------------------------------------- */
+      try {
+        renderSummary();
+        initFilterOptions();
+        renderFeaturedSection();
+        bindEvents();
+        renderAllDynamic();
+      } catch (err) {
+        console.error('Report initialization error:', err);
+      }
+    })();
+  </script>
+</body>
+</html>
